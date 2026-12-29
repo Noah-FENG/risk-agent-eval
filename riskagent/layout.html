@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信贷风控研究 · Agent 评测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f5;color:#142f36;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main,header>div{max-width:1160px;padding:0 4vw;margin:auto}header{background:#102f36;color:white;padding:32px 0 74px}
+.kicker,small,code,footer{font:12px/1.6 Consolas,monospace;letter-spacing:.04em}
+.kicker{color:#92e4c9;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+h1{font-size:clamp(24px,4vw,38px);margin:16px 0 4px;letter-spacing:.02em}header p{margin:0;color:#ccdfde}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%%),1fr));gap:14px;margin-top:-46px}
+article{padding:20px 22px;background:white;border:1px solid #dae4e2;border-radius:14px;--bar:#647e8a}
+article.rag{--bar:#5167a7}article.agent{--bar:#068069}article small{float:right;color:var(--bar)}
+h2{font-size:31px;margin:10px 0 8px;font-variant-numeric:tabular-nums}h2 span,.cost,footer{color:#597073;font-size:12px;font-weight:400}
+.bar,.bar div{height:7px;background:#e5eceb;border-radius:6px}.bar div{background:var(--bar)}
+.metrics{display:flex;justify-content:space-between;margin:18px 0 7px}em{font-style:normal;font-size:14px}
+aside{font-size:13px;color:#4e686e;margin:18px 0 28px}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:15px 0}
+nav b{margin-right:auto;font-size:19px}select,input{max-width:100%%;background:white;padding:8px;border:1px solid #cbdad8;color:inherit;border-radius:6px}
+details{background:white;border:1px solid #e2e8e7;margin:6px 0;border-radius:9px}
+summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:58px 1fr 90px 62px;align-items:center;gap:12px;padding:14px 18px}
+summary:hover,details[open] summary{background:#e6efee}summary small:before{content:'＋ ';color:teal}
+details[open] small:before{content:'− '}small,.tag{color:#506b72}.tag,strong{font-size:13px}strong{text-align:center;padding:3px;border-radius:5px}
+.good{background:#e3f6ee;color:#07674c}.bad{background:#fff0eb;color:#a54424}.hold{background:#fff5d6;color:#7c5a05}
+section{padding:18px;overflow-wrap:anywhere;font-size:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+code{color:#0b695b}.event{background:#f2f6f5;margin-bottom:8px;padding:12px}.event p{margin:6px 0}
+footer{margin:18px 0}main>footer{margin:28px 0 46px}#shown{color:#5d7779}
+@media(max-width:700px){.pair{grid-template-columns:1fr}summary{grid-template-columns:1fr auto auto;gap:6px;padding:12px}
+summary span:first-of-type{grid-column:1/-1;grid-row:2}nav b{width:100%%}input{width:100%%}}
+</style>
+<header><div><div class="kicker"><span>RISK LAB　 /　 MODEL EVALUATION</span>
+<span>%(model)s　·　%(split)s　·　%(progress)s RUNS</span></div>
+<h1>风控分析助手能答对多少数值题？</h1>
+<p>Home Credit 历史回测　·　选取 %(n)s 道题%(sub)s　·　结果仅用于研究</p></div></header>
+<main><div class="grid">%(cards)s</div>
+<aside>大字显示各方案的数值题命中率，要求回答状态、正文非空、主数值和单位都合格。下方通过数另计引用真实性，Agent 还要满足指定工具和证据要求。定性题通过规则检查后仍待人工复核。各方案可访问的数据不同，差异不能单独归因于模型。耗时含本机排队。若运行未完成，各组分母可能不同。</aside>
+<nav><b>逐题复盘　<small id="shown"></small></b>
+<input type="search" id="query" aria-label="搜索" placeholder="搜索题号或问题">
+<select id="cat" aria-label="题型"><option value="">全部题型</option>%(categories)s</select>
+<select id="mode" aria-label="方案"><option value="">全部方案</option><option value="direct">直接回答</option><option value="rag">文档检索</option><option value="agent">工具 Agent</option></select>
+<select id="grade" aria-label="判定"><option value="">全部判定</option><option value="bad">未通过</option><option value="hold">待审</option><option value="good">通过</option></select></nav>
+%(details)s
+<footer>RISK AGENT EVAL　/　ratio 为小数比例，pp 为百分点。详情展示证据摘要，原始记录见同目录 results.jsonl。</footer></main>
+<script>
+const rows=[...document.querySelectorAll('details')], q=document.getElementById('query');
+function update(){
+ let n=0;
+ for(const row of rows){
+ row.hidden=['mode','grade','cat'].some(k=>{const v=document.getElementById(k).value; return v && row.dataset[k]!==v}) ||
+ !row.querySelector('summary').textContent.toLowerCase().includes(q.value.trim().toLowerCase());
+ if(!row.hidden)n++;
+ }
+ document.getElementById('shown').textContent=n+' / '+rows.length;
+}
+document.querySelector('nav').addEventListener('input',update); update();
+function reveal(){const found=rows.find(r=>r.id===location.hash.slice(1));if(found){found.open=true; found.scrollIntoView();}}
+addEventListener('hashchange',reveal);reveal();
+</script></html>

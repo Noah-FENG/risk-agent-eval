@@ -1,0 +1,10 @@
+{
+  "dataset": "regression",
+  "model": "qwen-local",
+  "endpoint": "http://127.0.0.1:18765/v1",
+  "workers": 2,
+  "fingerprint": "9e960637e8c1b673adb6ab6ad6ab5cf673f57ab9b94de485d93c2751e8ed62ea",
+  "reuse": true,
+  "format": "schema",
+  "n": 100
+}

@@ -1,0 +1,53 @@
+{
+  "baseline": {
+    "n": 132,
+    "numeric": 76,
+    "correct": 19,
+    "passed": 17,
+    "failed": 102,
+    "pending": 13,
+    "errors": 0,
+    "tokens": 68039,
+    "calls": 135,
+    "failure_counts": {
+      "value": 67,
+      "unit": 47,
+      "refs": 67,
+      "status": 65,
+      "tools": 47,
+      "grounded": 3
+    },
+    "routes": {
+      "typed": 74,
+      "general": 58
+    },
+    "numeric_strict": 17,
+    "status_hits": 67
+  },
+  "hybrid": {
+    "n": 132,
+    "numeric": 76,
+    "correct": 76,
+    "passed": 76,
+    "failed": 0,
+    "pending": 56,
+    "errors": 0,
+    "tokens": 0,
+    "calls": 0,
+    "failure_counts": {},
+    "routes": {
+      "quant": 61,
+      "formula": 15,
+      "policy": 56
+    },
+    "numeric_strict": 76,
+    "status_hits": 132
+  },
+  "paired": {
+    "both": 19,
+    "gain": 57,
+    "loss": 0,
+    "neither": 0,
+    "mcnemar_exact": 1.3877787807814457e-17
+  }
+}

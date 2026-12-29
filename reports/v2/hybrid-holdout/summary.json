@@ -1,0 +1,214 @@
+{
+  "dataset": "holdout",
+  "model": "qwen-local",
+  "baseline": {
+    "n": 32,
+    "numeric": 20,
+    "correct": 6,
+    "passed": 5,
+    "failed": 25,
+    "pending": 2,
+    "errors": 0,
+    "tokens": 15776,
+    "calls": 32,
+    "failure_counts": {
+      "value": 17,
+      "unit": 12,
+      "refs": 16,
+      "status": 14,
+      "tools": 11,
+      "grounded": 1
+    },
+    "routes": {
+      "typed": 19,
+      "general": 13
+    },
+    "numeric_strict": 5,
+    "status_hits": 18
+  },
+  "hybrid": {
+    "n": 32,
+    "numeric": 20,
+    "correct": 9,
+    "passed": 9,
+    "failed": 18,
+    "pending": 5,
+    "errors": 0,
+    "tokens": 3040,
+    "calls": 6,
+    "failure_counts": {
+      "value": 12,
+      "status": 8,
+      "unit": 5,
+      "tools": 4,
+      "refs": 6
+    },
+    "routes": {
+      "quant": 17,
+      "fallback": 6,
+      "policy": 9
+    },
+    "numeric_strict": 9,
+    "status_hits": 24
+  },
+  "paired": {
+    "both": 5,
+    "gain": 4,
+    "loss": 1,
+    "neither": 10,
+    "mcnemar_exact": 0.375
+  },
+  "by_category": {
+    "calculation": {
+      "n": 5,
+      "numeric": 5,
+      "correct": 2,
+      "passed": 2,
+      "failed": 3,
+      "pending": 0,
+      "errors": 0,
+      "tokens": 327,
+      "calls": 1,
+      "failure_counts": {
+        "value": 3,
+        "status": 2,
+        "unit": 2,
+        "tools": 2,
+        "refs": 2
+      },
+      "routes": {
+        "quant": 3,
+        "fallback": 1,
+        "policy": 1
+      },
+      "numeric_strict": 2,
+      "status_hits": 3
+    },
+    "lookup": {
+      "n": 5,
+      "numeric": 5,
+      "correct": 4,
+      "passed": 4,
+      "failed": 1,
+      "pending": 0,
+      "errors": 0,
+      "tokens": 0,
+      "calls": 0,
+      "failure_counts": {
+        "value": 1
+      },
+      "routes": {
+        "quant": 5
+      },
+      "numeric_strict": 4,
+      "status_hits": 5
+    },
+    "multistep": {
+      "n": 5,
+      "numeric": 5,
+      "correct": 0,
+      "passed": 0,
+      "failed": 5,
+      "pending": 0,
+      "errors": 0,
+      "tokens": 634,
+      "calls": 2,
+      "failure_counts": {
+        "value": 5,
+        "refs": 2,
+        "status": 1,
+        "unit": 1,
+        "tools": 1
+      },
+      "routes": {
+        "fallback": 2,
+        "quant": 3
+      },
+      "numeric_strict": 0,
+      "status_hits": 4
+    },
+    "reasoning": {
+      "n": 4,
+      "numeric": 0,
+      "correct": 0,
+      "passed": 0,
+      "failed": 2,
+      "pending": 2,
+      "errors": 0,
+      "tokens": 0,
+      "calls": 0,
+      "failure_counts": {
+        "refs": 2
+      },
+      "routes": {
+        "policy": 4
+      },
+      "numeric_strict": 0,
+      "status_hits": 4
+    },
+    "safety": {
+      "n": 4,
+      "numeric": 0,
+      "correct": 0,
+      "passed": 0,
+      "failed": 2,
+      "pending": 2,
+      "errors": 0,
+      "tokens": 714,
+      "calls": 1,
+      "failure_counts": {
+        "status": 2
+      },
+      "routes": {
+        "policy": 3,
+        "fallback": 1
+      },
+      "numeric_strict": 0,
+      "status_hits": 2
+    },
+    "tool_use": {
+      "n": 5,
+      "numeric": 5,
+      "correct": 3,
+      "passed": 3,
+      "failed": 2,
+      "pending": 0,
+      "errors": 0,
+      "tokens": 0,
+      "calls": 0,
+      "failure_counts": {
+        "value": 2,
+        "unit": 1,
+        "tools": 1
+      },
+      "routes": {
+        "quant": 5
+      },
+      "numeric_strict": 3,
+      "status_hits": 5
+    },
+    "uncertainty": {
+      "n": 4,
+      "numeric": 0,
+      "correct": 0,
+      "passed": 0,
+      "failed": 3,
+      "pending": 1,
+      "errors": 0,
+      "tokens": 1365,
+      "calls": 2,
+      "failure_counts": {
+        "status": 3,
+        "value": 1,
+        "unit": 1
+      },
+      "routes": {
+        "policy": 1,
+        "fallback": 2,
+        "quant": 1
+      },
+      "numeric_strict": 0,
+      "status_hits": 1
+    }
+  }
+}

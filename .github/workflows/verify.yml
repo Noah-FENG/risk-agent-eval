@@ -1,0 +1,21 @@
+name: Offline evaluation replay
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -B -m unittest discover -s tests
+      - run: python -m riskagent check
+      - run: python scripts/verify_reports.py
+      - run: python scripts/compare_runs.py
+      - run: python scripts/generalization.py
+      - run: python scripts/semantics.py
+      - run: python scripts/multistep.py
+      - run: python scripts/transfer.py
+

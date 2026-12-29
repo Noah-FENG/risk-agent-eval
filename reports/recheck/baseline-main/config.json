@@ -1,0 +1,6 @@
+{
+  "model": "qwen-local",
+  "base": "http://127.0.0.1:63298/v1",
+  "fingerprint": "c471e19c6b7b1845ab88c696fd82da12f770f816de4c8daf3442485e1c988663",
+  "workers": 2
+}

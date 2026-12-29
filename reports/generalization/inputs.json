@@ -1,0 +1,6 @@
+{
+  "benchmark/new_numeric.jsonl": "c9efc2520db483951db7c8ba9a2e16055296c2b378b5f6245b43732525d8e455",
+  "benchmark/new_qualitative.jsonl": "409ffbb94b67416f13049ff9e3c0aea46588ca9acb90545365b5a7e3870a7ed5",
+  "reports/generalization/plan.md": "c4f2f8baf3e2e2390104ce2ff7928f09373a39b286e8d494b7baf695d97d94de",
+  "reports/generalization/frozen.json": "02d395780806853548e9b9a79b8841cbe132ad504517afcae32d6ba9abc7b586"
+}

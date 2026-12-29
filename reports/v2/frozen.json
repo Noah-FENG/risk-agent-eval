@@ -1,0 +1,15 @@
+{
+  "riskagent/agent.py": "2b2bd5e60c4ebedcf062290c016de3ec96fb9e856075feaa5bbc1d5b3cbba60e",
+  "riskagent/typed.py": "d765ef776e85900b56ef09d4b88b5389ba21f5233e44e34cfcac3982e3ccc873",
+  "riskagent/tools.py": "a700a06920e8e62adf08479fd78071f4b97e7ccc8bb5a96135373b7489d8a1c0",
+  "riskagent/grading.py": "36a35170cbda2fde2a2f238d8fb6a10dc8e588a387bc2dcc079022b4323124fd",
+  "riskagent/hybrid.py": "1301d2efb4668b7db062280fd486cbcff731a5944c51421a5c14fad52a4f4c0c",
+  "riskagent/policy.py": "0304f46413aa40027e379416af2506128e1bdcc7bbfa34a713023133dafc5b3b",
+  "riskagent/quant.py": "1c054d485a15c247619750c35944efd83147e332071d3be2c4f9e496a5b76a0b",
+  "riskagent/experiment.py": "707e06ca8f6283aa03c16a0c5001ca2e7b08e31c4f05a735c6a4056c4d6187f7",
+  "riskagent/study.py": "cc4a4eb2049d8e290f36b17f5d442ddd6efb08c9b6f1f7cdab174b77abe61bbf",
+  "data/cards.json": "25af2e6b3ff7de75ee9c44c7e15bfd49cdc225ef9f2642dc361546c7a8bc336f",
+  "data/monitoring_alerts.csv": "6984eb8f16bd52a1dae81d475fdb5998fdb3a4ec90abf78ca99bda0d495b5a17",
+  "data/monitoring_weekly.csv": "92cec429175452f985f7b49d7e0a772113eb779ebe272f9107585bb7d95ef1f6",
+  "data/strategy_key_numbers.csv": "46ab0a90ee074bde51ca461d7c00702afb9ea40a55e17e7355ef8c20abc3064a"
+}

@@ -1,0 +1,21 @@
+{
+  "agent": {
+    "n": 14,
+    "numeric": 8,
+    "correct": 4,
+    "passed": 4,
+    "failed": 8,
+    "pending": 2,
+    "median_s": 5.9,
+    "errors": 0,
+    "tokens": 8528,
+    "calls": 16,
+    "failure_counts": {
+      "status": 6,
+      "value": 6,
+      "unit": 4,
+      "tools": 3,
+      "refs": 3
+    }
+  }
+}

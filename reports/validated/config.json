@@ -1,0 +1,29 @@
+{
+  "model": "qwen-local",
+  "endpoint": "http://127.0.0.1:18765/v1",
+  "split": "dev",
+  "workers": 2,
+  "per_category": 2,
+  "modes": [
+    "agent"
+  ],
+  "ids": [
+    "Q001",
+    "Q006",
+    "Q016",
+    "Q024",
+    "Q031",
+    "Q036",
+    "Q046",
+    "Q047",
+    "Q061",
+    "Q066",
+    "Q076",
+    "Q078",
+    "Q093",
+    "Q092"
+  ],
+  "format": "schema",
+  "fingerprint": "ed52ed4bc085d950190924017a0a8b83e2b5806ac29c9f8676078c7e7999eb69",
+  "typed": true
+}

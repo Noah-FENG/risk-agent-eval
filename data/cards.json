@@ -1,0 +1,77 @@
+[
+  {
+    "ref": "doc:scope",
+    "source": "docs/KEY_NUMBERS.md · 口径、结果/数据",
+    "text": "仅历史已批准的贷款有表现数据，未获批者的结果未知。通过率是历史获批样本中的保留比例，不能估计拒贷人群的坏账率或外推放宽政策。个人项目仅离线回测，没有上线。 Only historical approvals have labels. Retention within approvals cannot establish rejected applicants' outcomes or the effect of loosening. Offline backtest, no deployment."
+  },
+  {
+    "ref": "doc:split",
+    "source": "docs/KEY_NUMBERS.md · 结果/数据、口径",
+    "text": "共 1,526,659 笔、47,994 个坏样本，坏账率 3.14%。0–63 周申请随机分为训练 1,025,682 笔和验证 256,400 笔（80/20）。时间外测试 OOT 为第 64–91 周（28 周，244,577 笔）；第 64 周起于 2020-03-24，疫情同期不证明因果。 Training and validation share weeks 0–63, test weeks 64–91. COVID coincides with the volume shock; no causal attribution."
+  },
+  {
+    "ref": "doc:target",
+    "source": "README.md · Data & §7",
+    "text": "坏样本为竞赛 target=1，官方没有公布确切逾期定义和观察窗口。征信推算的 60+ 天及 12 个月窗口是建议，不是已知标签定义。 Kaggle's target definition and performance window are undisclosed. Proposed 60+ DPD in 12 months is a separate design choice."
+  },
+  {
+    "ref": "doc:cutoff",
+    "source": "docs/KEY_NUMBERS.md · 口径、参数、结果/策略",
+    "text": "分数越高越安全，达到分数线即通过。验证集坏账目标 ≤2.5% 时评分卡 cutoff 560，保留率 91.21%，坏账率 2.50%；LightGBM 分数线 544，保留 95.01%，坏账率 2.49%。对齐审批通过率用 555；按第 41–63 周重对齐的试验方案用 550。 Higher scores are safer. Compare risk appetite on validation (560 vs 544) separately from matched approval (555) and the proposed realigned arm (550)."
+  },
+  {
+    "ref": "doc:swap",
+    "source": "README.md · Results §3",
+    "text": "换入指只有挑战者批准，换出指只有冠军批准。评分卡 560 对 LightGBM 555，在验证集近似同通过率下，批准的坏样本少 884 笔，相对减少 15.1%，坏账率从 2.50% 降到 2.12%，相差约 0.38 个百分点。 Swap in means challenger-only; swap out means champion-only. At nearly equal approval on validation, avoided bads are a backtest result, not realized savings."
+  },
+  {
+    "ref": "doc:auc",
+    "source": "README.md · Results §1",
+    "text": "12 个特征的评分卡与 176 个特征的 LightGBM，验证集 AUC 依次为 0.746、0.817，OOT 为 0.785、0.827。AUC 衡量排序，不能保证概率校准。人群变化也可能使跨期 AUC 上升。 Scorecard vs LightGBM ranking improved on a different OOT population. A higher AUC does not imply accurate default probabilities or justify an immediate switch."
+  },
+  {
+    "ref": "doc:calibration",
+    "source": "README.md · Results §§1, 5",
+    "text": "OOT 实际坏账率 2.24%，评分卡平均预测 PD 3.14%，LightGBM 3.76%，分别高估约 40% 和 68%。按 26 周滞后，第 84 周只能用冲击前第 51–58 周标签校准，评分卡预期/实际损失从 1.52 恶化至 1.84。 Both models overpredict OOT default. Pre-shock intercept recalibration can worsen expected/actual loss. Loss ratios and observed/predicted default rates use different definitions."
+  },
+  {
+    "ref": "doc:missing",
+    "source": "README.md · Results §1；docs/KEY_NUMBERS.md · 数据源断供",
+    "text": "LightGBM 6 个特征在 OOT 期完全缺失，SHAP 分解对平均对数几率变动的贡献为 +0.200，总变动 +0.185。其中 4 个特征在开发期第 35、41 周已断供，不能认定疫情导致断供。 Six features were entirely missing OOT; broken feeds for four had started by weeks 35 and 41. SHAP decomposition is attribution, not proof of causation."
+  },
+  {
+    "ref": "doc:alerts",
+    "source": "README.md · Results §4；src/monitoring.py · first_alert_week",
+    "text": "各告警需连续两周超限，连续计数可跨开发期边界。第 64 周起回放，LightGBM 通过率、特征缺失率和特征 PSI 都在第 64 周满足规则，分数 PSI 未触发。A/E 在第 65 周满足，假设滞后 26 周，第 91 周才可知。相差 27 周不代表提前预测疫情。 Two consecutive weeks required. Input alerts already active at start of replay need not be new incidents. The 27-week lead compares observability under assumed lag, not a pandemic forecast."
+  },
+  {
+    "ref": "doc:lag",
+    "source": "docs/KEY_NUMBERS.md · 参数；README.md · Results §5",
+    "text": "A/E 为实际坏账率/平均预测 PD，低于 0.8 或高于 1.25 且 |z|≥2 才算越界。标签滞后为假设（基准 26 周，乐观 13 周，压力 39 或 52 周）。用标签的指标可见周为事件周加滞后，超出第 91 周的可见时点是推算。 Label lag scenarios are assumptions. Observed-to-expected alerts depend on mature labels; dates beyond week 91 are projections."
+  },
+  {
+    "ref": "doc:profit",
+    "source": "README.md · Results §2；docs/KEY_NUMBERS.md · 参数",
+    "text": "利润对收入兑现比例和违约损失率 LGD 敏感。假设 LGD=0.6，收入全兑现时评分卡预期利润最大点几乎全批；收入只兑现四分之一时约批 79.4%。合同收入是假设，无真实回收或利润数据，货币单位未披露。 Profit is scenario-based. Currency is unspecified. A risk appetite constraint and a profit optimum are separate objectives."
+  },
+  {
+    "ref": "doc:trial",
+    "source": "README.md · Strategy recommendations §2",
+    "text": "建议先用评分卡为冠军，LightGBM 做挑战者，随机分流 15%，在同等通过率下比较。按假定差距每组约 25,000 笔，26 周标签滞后下约需 40 周。须处理断供、定价特征、校准与解释合规后再决策。 Proposed champion-challenger trial, not a completed deployment. Review broken feeds, rate input, calibration and reason codes before promotion."
+  },
+  {
+    "ref": "doc:coldstart",
+    "source": "README.md · Results §6",
+    "text": "冷启动基准采用第 0–11 周数据，在 26 周标签滞后假设下第 37 周启动。模拟中 8 周数据已能初步定分数线，最早第 33 周启动。Wilson 上界控制抽样误差，不能消除趋势风险。 Cold start uses a Wilson upper bound and a 0.5 percentage point buffer. Simulations do not guarantee out-of-market performance."
+  },
+  {
+    "ref": "doc:vintage",
+    "source": "README.md · Results §7",
+    "text": "征信样本去重后有 1,063,201 份合同。首次进入 M3 后 12 个月达 90+ 天逾期的比例为 74.1%。以 MOB21 为参照，60+ 天坏样本到 MOB12 已显现 76%，因此建议 12 个月表现窗口。 Bureau roll rates and vintage maturity inform a proposed bad definition. These are external contract histories, not the task's labeled applications."
+  },
+  {
+    "ref": "doc:privacy",
+    "source": "scripts/snapshot.py · TABLES",
+    "text": "本工具仅提供公开研究的汇总指标和口径说明，不提供个人姓名、身份证号、联系方式、单笔贷款明细或个贷审批。涉及个人信息时仅使用允许的汇总证据。 Aggregate research only. No applicant records, identity details, personal contacts or individual lending decisions."
+  }
+]

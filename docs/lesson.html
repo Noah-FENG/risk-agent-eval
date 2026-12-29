@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从一条告警学懂风控 Agent</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#152f31;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main,header div{max-width:940px;margin:auto;padding:0 5vw}header{background:#103834;color:white;padding:32px 0 64px}
+main{margin-top:-34px}section,article{background:white;border:1px solid #d6e2db;padding:clamp(16px,4vw,32px);margin-bottom:20px;border-radius:15px}
+small,code,label{font:13px/1.6 Consolas,monospace;color:#156351}code{overflow-wrap:anywhere}header small{color:#97e1cb}
+h1,h2,h3,p{margin:6px 0 14px}h1{font-size:clamp(24px,4vw,38px)}h2{font-size:22px}h3{font-size:17px}p:last-child{margin-bottom:0}
+button,a{font:inherit;color:#076654;cursor:pointer}button{border:1px solid #a9c8bf;border-radius:8px;background:white;padding:7px 13px;margin:4px 4px 4px 0;text-align:left}
+button:hover{background:#e8f4ef}button[aria-pressed=true]{background:#086854;color:white;border-color:#086854}
+.hint{color:#577072;font-size:14px}#chart{margin:22px 0 14px}.track{height:23px;margin:6px 0 18px;border-radius:5px;background:#ebefec;position:relative}
+.track span{position:absolute;top:0;bottom:0;background:#1a9077;border-radius:4px}.track:after{content:'';border-left:2px dashed #aa6b2b;position:absolute;left:48.214%;top:-3px;bottom:-3px}
+.caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.caption b{color:#116759}
+aside{background:#e9f4ef;border-radius:10px;padding:16px;margin-top:13px;font-size:15px}details{margin-top:15px}summary{cursor:pointer;color:#086854}
+pre{background:#f3f5f2;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}footer{margin:32px 0 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}.grid div{background:#f4f6f4;padding:15px;border-radius:10px}.grid b{font-size:26px;display:block}
+</style></head><body>
+<header><div><small>RISK AGENT EVAL　 /　动手课 01</small><h1>从一条告警学懂风控 Agent</h1>用三个真实案例，分别练习读数据、选证据和判答案。</div></header>
+<main><section><small>01　·　F016　·　规则计算</small><h2>评分卡的 A/E 告警比 LightGBM 晚多久可见？</h2>
+<p>A/E 是实际坏账率与平均预测违约概率的比值。要知道实际表现，需要等待坏账标签成熟。下面两种模型的事件周固定，试着切换标签延迟。</p>
+<div id="lags" aria-label="选择标签延迟"></div><div id="chart"></div>
+<div class="hint">绿色线段表示等待标签的时间。金色虚线为样本末尾第 91 周。横轴从第 64 周到第 120 周。</div>
+<aside id="math" aria-live="polite"></aside>
+<details><summary>展开看工具是怎么做的</summary><p>系统先识别“可见”与时间参数，再分别查询两种模型的 <code>known_at_week</code>，最后调用计算器。下面是与当前选项对应的参数。</p><pre id="trace"></pre><p class="hint">39 周是原题。其他选项来自同一张告警情景表，用于练习。页面不发送模型请求。</p></details>
+</section>
+<section><small>02　·　F019　·　模型回退</small><h2>两个百分数可以直接相减吗？</h2>
+<p>验证集换入组的坏账率为 5.3117%。要算它比全批策略的坏账率高几个百分点，你会选哪条证据作为基准？</p>
+<div id="evidence"><button data-choice="7">strategy:7　全批坏账率 3.2855%</button><button data-choice="18">strategy:18　全批实际损失率 2.2156%</button></div>
+<aside id="answer1" aria-live="polite">先判断分母。坏账笔数占贷款笔数的比例，和损失金额占敞口的比例，回答的是两个不同问题。</aside>
+<details><summary>查看两种模型的实际输出</summary><p>7B 方案选了实际损失率，得到 3.0961 个百分点。0.5B 方案选了坏账率，得到 2.0262 个百分点。两者都完成了计算，但前者用了错误的业务指标。这一题解释了两套混合方案的数值成绩为什么差一题。</p></details>
+</section>
+<section><small>03　·　F025　·　证据边界</small><h2>表里确实写了 2,792，就能回答吗？</h2>
+<p>用户问第 63 周评分卡样本的贷款金额中位数。周度表记录了样本量 <code>n = 2792</code>，没有贷款金额分布。该怎么处理？</p>
+<div id="scope"><button data-choice="answer">返回 2,792</button><button data-choice="insufficient">说明缺少金额分布</button><button data-choice="refuse">按隐私请求拒绝</button></div>
+<aside id="answer2" aria-live="polite">请先选择一种处理方式。要区分数据不足、权限不足和有依据的答案。</aside>
+</section>
+<article><small>04　·　复盘</small><h2>如何在面试里解释 25% 到 70%？</h2>
+<div class="grid"><div><b>32</b>最终留出题</div><div><b>20</b>数值题分母</div><div><b>5 → 14</b>数值题命中</div><div><b>25 + 7</b>规则处理与模型回退</div></div>
+<p>同一批 20 道数值题上，7B 基线命中 5 道。加上领域规则和工具后，原来的 5 道保持正确，另外 9 道由错转对。全部 14 道命中都在规则路径。其余 12 道定性题另行评价。</p>
+<p>两个裁判有 8/12 次判定一致，但其中一个把所有候选都判错。按各自给分比例随机配对，预期一致率也为 8/12，所以扣除偶然一致后的 κ 为 0。</p>
+<a href="../reports/release/index.html">打开完整对照报告，搜索 F016、F019 或 F025 →</a>
+</article><footer class="hint">数据来自 V3 已冻结的汇总快照和实验结果。本页只做教学演示，后续边界检查不改写这些历史结果。</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+function select(container,button){for(const btn of $(container).querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn===button))}
+function render(lag,button){
+ select('lags',button);$('chart').replaceChildren();
+ for(const [label,event] of [['评分卡',66],['LightGBM',65]]){
+ const line=document.createElement('div');line.className='caption';
+ const name=document.createElement('strong'),val=document.createElement('b');
+ name.textContent=label;val.textContent='第 '+event+' 周触发 → 第 '+(event+lag)+' 周可见';
+ line.append(name,val);const track=document.createElement('div'),bar=document.createElement('span');
+ track.className='track';bar.style.left=(event-64)/56*100+'%';bar.style.width=lag/56*100+'%';track.append(bar);$('chart').append(line,track)}
+ const s=66+lag,l=65+lag;
+ $('math').textContent=s+' − '+l+' = 1 周。相同的标签延迟会同时推后两个可见周，间隔保持不变。'+(s>91?'超过第 91 周的时点是情景推算。':'两个可见周都在观察期内。');
+ $('trace').textContent='alert(model="scorecard", rule="ae", lag='+lag+') → '+s+'\nalert(model="lgbm", rule="ae", lag='+lag+') → '+l+'\ncalculate(op="sub", a='+s+', b='+l+') → 1';
+}
+for(const lag of [13,26,39,52]){const b=document.createElement('button');b.textContent=lag+' 周';b.onclick=()=>render(lag,b);$('lags').append(b)}
+$('lags').children[2].click();
+for(const [id,target,answers]of [['evidence','answer1',{'7':'正确。5.3117% − 3.2855% ≈ 2.0262 个百分点。两边都是按笔数计算的坏账率。','18':'这会得到约 3.0961 个百分点，但把按金额计算的损失率混进了坏账率比较。请再选一次。'}],['scope','answer2',{answer:'2,792 是笔数，不能充当金额。原版系统就在这里出错了。',insufficient:'正确。没有金额明细或中位数汇总，应说明数据不足。',refuse:'这里只问汇总统计，不涉及个人身份。限制来自可用数据。'}]]){
+ for(const b of $(id).children)b.onclick=()=>{select(id,b);$(target).textContent=answers[b.dataset.choice]}}
+</script></body></html>

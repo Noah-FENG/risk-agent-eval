@@ -1,0 +1,36 @@
+section,metric,value
+strategy,target max bad rate of approved,0.025
+strategy,champion (scorecard) cutoff,560.0
+strategy,"champion approval rate, valid",0.9121177847113885
+strategy,"champion bad rate, valid",0.024950078463400138
+strategy,"champion approval rate, oot",0.9144195897406543
+strategy,"champion bad rate, oot",0.015774930023340458
+strategy,"current policy (approve all) bad rate, valid",0.032854914196567865
+strategy,challenger cutoff at 2.5% bad rate,544.0
+strategy,"challenger approval rate at 2.5% bad rate, valid",0.9500936037441498
+swap set,challenger test-arm cutoff (same approval rate),555.0
+swap set,"bads avoided, valid",884.0
+swap set,"bads avoided share, valid",0.15149957155098542
+swap set,"champion bad rate -> challenger bad rate, valid",0.0250 -> 0.0212
+swap set,"swap-in bad rate, valid",0.05311713726586525
+swap set,"swap-out bad rate, valid",0.13271266885724717
+swap set,"bads avoided, oot (valid cutoffs)",784.0
+swap set,"champion bad rate -> challenger bad rate, oot",0.0158 -> 0.0126
+loss,"actual loss rate (loss / EAD), approve all, valid",0.022156156097274844
+loss,"actual loss rate (loss / EAD), champion cutoff, valid",0.016200858236580334
+loss,"expected loss rate, approve all -> champion cutoff, valid",0.0219 -> 0.0158
+loss,"EL / actual, champion cutoff, oot",1.3498153413113472
+loss,"EL / actual, challenger cutoff, oot",1.758311248353659
+recalibration,label lag assumption in weeks: base / optimistic / stress,"26 / 13 / 39, 52"
+recalibration,"EL / actual wk 84-91, scorecard: raw -> recalibrated, 13-wk lag (optimistic)",1.52 -> 1.21
+recalibration,"EL / actual wk 84-91, lgbm: raw -> recalibrated, 13-wk lag (optimistic)",1.91 -> 1.19
+recalibration,"EL / actual wk 84-91, scorecard: raw -> recalibrated, 26-wk lag (base)",1.52 -> 1.84
+recalibration,"EL / actual wk 84-91, lgbm: raw -> recalibrated, 26-wk lag (base)",1.91 -> 1.91
+recalibration,"earliest post-shock recalibration week, scorecard, lag 13 / 26 / 39 / 52",79 / 92 / 105 / 118
+recalibration,"earliest post-shock recalibration week, lgbm, lag 13 / 26 / 39 / 52",83 / 96 / 109 / 122
+recalibration,"share of OOT approved exposure booked before it, scorecard, lag 13 / 26",0.40 / 1.00
+recalibration,"share of OOT approved exposure booked before it, lgbm, lag 13 / 26",0.50 / 1.00
+test,"champion-challenger test length in weeks (valid-level gap), lag 13 / 26 / 39 / 52",27 / 40 / 53 / 66
+profit,"profit-max approval rate, scorecard, base assumptions",0.9999036964512142
+profit,"profit cost of the 2.5% target, scorecard, base assumptions",0.11587755924645549
+profit,"profit-max approval rate, scorecard, revenue 25%, LGD 0.6",0.7936054443606246

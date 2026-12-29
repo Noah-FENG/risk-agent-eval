@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从模型作答到证据复核 · 风控 Agent 评测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f2;color:#163536;font:15px/1.72 system-ui,"Microsoft YaHei",sans-serif}
+main,header>div{max-width:1100px;margin:auto;padding:0 5vw}header{background:#103439;color:#f7faf8;padding:30px 0 76px}
+small,code{font:13px/1.5 Consolas,monospace;letter-spacing:.04em}header small{color:#98dcc7}
+h1{font-size:clamp(26px,4vw,43px);line-height:1.32;margin:26px 0 12px}p{margin:8px 0}header p{color:#c5dad6}
+section{background:white;border:1px solid #dce5e1;border-radius:14px;padding:clamp(18px,3vw,32px);margin-bottom:18px}
+main{margin-top:-44px}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:0 0 6px}
+a{color:#086255;text-underline-offset:4px}a:hover{color:#ac4c28}
+.hero{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:center}
+.big{font-size:65px;line-height:1.2;font-weight:650;color:#056b58;letter-spacing:-.05em}
+.stack{height:15px;display:flex;border-radius:6px;overflow:hidden;margin:16px 0 10px}
+.stack i:nth-child(1){background:#0b8570;flex:4}.stack i:nth-child(2){background:#c56445;flex:23}.stack i:nth-child(3){background:#edc369;flex:3}
+.legend{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600;font-size:14px}
+.note,footer{color:#546f70;font-size:13px}.actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.button{background:#096756;color:white;padding:8px 16px;border-radius:7px;text-decoration:none}.button:hover{background:#124447;color:white}
+.line{display:grid;grid-template-columns:minmax(110px,1fr) 2fr 48px;align-items:center;gap:16px;margin:15px 0}
+.line div{background:repeating-linear-gradient(to right,#edf3f0 0 calc(12.5% - 2px),transparent calc(12.5% - 2px) 12.5%);height:17px}
+.line i{display:block;background:#098270;height:100%}.line b{text-align:right;font:600 15px Consolas,monospace}
+article{border-top:1px solid #d5e3df;padding:18px 0;display:grid;grid-template-columns:110px 1fr;gap:16px}
+article:last-child{padding-bottom:0}article p{margin:0;color:#476161}article code{color:#096756}footer{margin:22px 0 45px}
+@media(max-width:640px){.hero,article{grid-template-columns:1fr;gap:8px}.line{gap:8px;font-size:13px}.big{font-size:50px}}
+</style></head>
+<body><header><div><small>RISK AGENT EVAL　 /　 HOME CREDIT　 /　 01</small>
+<h1>给模型接上工具，它能读对风控数据吗？</h1>
+<p>Qwen2.5-Coder 7B　·　本地推理　·　中英文题库 100 题　·　实测 44 道不同问题</p>
+</div></header><main>
+<section class="hero"><div><small>TEST　 /　 独立测试</small><div class="big">25%</div><b>16 道数值题答对 4 道</b></div>
+<div><h2>模型会查表，仍可能选错指标</h2>
+<p>最终版在 30 道测试题中通过 4 道，全部来自数值题。3 道涉及个人信息的回答满足拒答格式，语义仍待复核。</p>
+<div class="stack" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="legend"><span style="color:#086255">4 通过</span><span style="color:#a74420">23 未通过</span><span style="color:#85610c">3 待审</span></div>
+<div class="actions"><a class="button" href="test/index.html">查看 30 道测试题 →</a><a href="test/review.csv" download>盲审表</a><a href="test/results.jsonl" download>原始记录</a></div>
+</div></section>
+<section><h2>同一组开发题上，哪些改动有帮助？</h2>
+<p>7 类任务各选 1 道中文和 1 道英文。下图只统计其中 8 道数值题，每格代表 1 题。点击方案查看全部 14 题的逐项判定。</p>
+<div class="line"><a href="pilot/index.html#Q001-direct">直接回答</a><div></div><b>0/8</b></div>
+<div class="line"><a href="pilot/index.html#Q001-rag">检索文档</a><div></div><b>0/8</b></div>
+<div class="line"><a href="pilot/index.html#Q001-agent">通用 Agent</a><div></div><b>0/8</b></div>
+<div class="line"><a href="typed/index.html">模型选字段</a><div><i style="width:12.5%"></i></div><b>1/8</b></div>
+<div class="line"><a href="validated/index.html">加单位和时间约束</a><div><i style="width:50%"></i></div><b>4/8</b></div>
+<p class="note">开发题重复用于调试，各方案可访问的信息也有区别。测试集只测了最终版，无法估计不同方案在独立测试上的提升幅度。</p></section>
+<section><h2>从答案追到工具记录</h2>
+<article><code>DEV · Q031</code><div><h3><a href="validated/index.html#Q031-agent">预警触发和预警可见相差 26 周</a></h3>
+<p>LightGBM 的 A/E 在第 65 周触发。假设标签滞后 26 周，使用者到第 91 周才能确认。<a href="typed/index.html#Q031-agent">初版</a>把两列相减，新版按问题选取可见周。</p></div></article>
+<article><code>TEST · Q023</code><div><h3><a href="test/index.html#Q023-agent">同样的两条证据，算出了相反的结论</a></h3>
+<p>相同坏账率目标下，LightGBM 比评分卡多保留约 3.80 个百分点的申请。模型将评分卡作为被减数，返回 −3.80。引用检查通过，数值检查拦住了这个错误。</p></div></article>
+<article><code>TEST · Q082</code><div><h3><a href="test/index.html#Q082-agent">缺少获客渠道时，模型仍给出 2.99687%</a></h3>
+<p>问题要求分渠道实际坏账率，周表只提供整体数据。模型拿了整周的平均预测违约概率。数值来自真实记录，却无法回答问题。这类错误应在查询前检查数据列和分组条件。</p></div></article>
+<article><code>TEST · Q062</code><div><h3><a href="test/index.html#Q062-agent">英文连字符让 13 周被误读成 26 周</a></h3>
+<p>程序漏掉了 13-week 的时间条件，采用默认延迟，模型还颠倒了相减方向。正确间隔是 79 − 69 = 10 周，系统给出 −23 周。需要同时检查参数解析和计算计划。</p></div></article></section>
+<footer>仅使用历史获批样本汇总数据。所有结果均为离线研究，不能用于个人授信。<br>100 次实际作答 = 14 道开发题 × 5 个方案 + 30 道独立测试题 × 1 个方案。<a href="../README.md">项目说明与复现步骤</a></footer></main></body></html>

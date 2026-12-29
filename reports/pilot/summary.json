@@ -1,0 +1,56 @@
+{
+  "direct": {
+    "n": 14,
+    "numeric": 8,
+    "correct": 0,
+    "passed": 0,
+    "failed": 12,
+    "pending": 2,
+    "median_s": 8.33,
+    "errors": 0,
+    "tokens": 5178,
+    "calls": 14,
+    "failure_counts": {
+      "status": 12,
+      "value": 10,
+      "unit": 6
+    }
+  },
+  "rag": {
+    "n": 14,
+    "numeric": 8,
+    "correct": 0,
+    "passed": 0,
+    "failed": 12,
+    "pending": 2,
+    "median_s": 11.53,
+    "errors": 0,
+    "tokens": 11508,
+    "calls": 14,
+    "failure_counts": {
+      "status": 11,
+      "value": 10,
+      "grounded": 8,
+      "unit": 5
+    }
+  },
+  "agent": {
+    "n": 14,
+    "numeric": 8,
+    "correct": 0,
+    "passed": 0,
+    "failed": 10,
+    "pending": 4,
+    "median_s": 6.5,
+    "errors": 0,
+    "tokens": 11322,
+    "calls": 16,
+    "failure_counts": {
+      "status": 10,
+      "value": 10,
+      "unit": 5,
+      "tools": 9,
+      "refs": 9
+    }
+  }
+}

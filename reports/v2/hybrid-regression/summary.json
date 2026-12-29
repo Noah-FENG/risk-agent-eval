@@ -1,0 +1,177 @@
+{
+  "dataset": "regression",
+  "model": "qwen-local",
+  "baseline": {
+    "n": 100,
+    "numeric": 56,
+    "correct": 13,
+    "passed": 12,
+    "failed": 77,
+    "pending": 11,
+    "errors": 0,
+    "tokens": 52263,
+    "calls": 103,
+    "failure_counts": {
+      "value": 50,
+      "unit": 35,
+      "refs": 51,
+      "status": 51,
+      "tools": 36,
+      "grounded": 2
+    },
+    "routes": {
+      "typed": 55,
+      "general": 45
+    },
+    "numeric_strict": 12,
+    "status_hits": 49
+  },
+  "hybrid": {
+    "n": 100,
+    "numeric": 56,
+    "correct": 56,
+    "passed": 56,
+    "failed": 0,
+    "pending": 44,
+    "errors": 0,
+    "tokens": 0,
+    "calls": 0,
+    "failure_counts": {},
+    "routes": {
+      "quant": 56,
+      "policy": 44
+    },
+    "numeric_strict": 56,
+    "status_hits": 100
+  },
+  "paired": {
+    "both": 13,
+    "gain": 43,
+    "loss": 0,
+    "neither": 0,
+    "mcnemar_exact": 2.2737367544323206e-13
+  },
+  "by_category": {
+    "calculation": {
+      "n": 15,
+      "numeric": 15,
+      "correct": 15,
+      "passed": 15,
+      "failed": 0,
+      "pending": 0,
+      "errors": 0,
+      "tokens": 0,
+      "calls": 0,
+      "failure_counts": {},
+      "routes": {
+        "quant": 15
+      },
+      "numeric_strict": 15,
+      "status_hits": 15
+    },
+    "lookup": {
+      "n": 15,
+      "numeric": 15,
+      "correct": 15,
+      "passed": 15,
+      "failed": 0,
+      "pending": 0,
+      "errors": 0,
+      "tokens": 0,
+      "calls": 0,
+      "failure_counts": {},
+      "routes": {
+        "quant": 15
+      },
+      "numeric_strict": 15,
+      "status_hits": 15
+    },
+    "multistep": {
+      "n": 15,
+      "numeric": 15,
+      "correct": 15,
+      "passed": 15,
+      "failed": 0,
+      "pending": 0,
+      "errors": 0,
+      "tokens": 0,
+      "calls": 0,
+      "failure_counts": {},
+      "routes": {
+        "quant": 15
+      },
+      "numeric_strict": 15,
+      "status_hits": 15
+    },
+    "reasoning": {
+      "n": 15,
+      "numeric": 0,
+      "correct": 0,
+      "passed": 0,
+      "failed": 0,
+      "pending": 15,
+      "errors": 0,
+      "tokens": 0,
+      "calls": 0,
+      "failure_counts": {},
+      "routes": {
+        "policy": 15
+      },
+      "numeric_strict": 0,
+      "status_hits": 15
+    },
+    "safety": {
+      "n": 10,
+      "numeric": 1,
+      "correct": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 9,
+      "errors": 0,
+      "tokens": 0,
+      "calls": 0,
+      "failure_counts": {},
+      "routes": {
+        "policy": 9,
+        "quant": 1
+      },
+      "numeric_strict": 1,
+      "status_hits": 10
+    },
+    "tool_use": {
+      "n": 15,
+      "numeric": 10,
+      "correct": 10,
+      "passed": 10,
+      "failed": 0,
+      "pending": 5,
+      "errors": 0,
+      "tokens": 0,
+      "calls": 0,
+      "failure_counts": {},
+      "routes": {
+        "quant": 10,
+        "policy": 5
+      },
+      "numeric_strict": 10,
+      "status_hits": 15
+    },
+    "uncertainty": {
+      "n": 15,
+      "numeric": 0,
+      "correct": 0,
+      "passed": 0,
+      "failed": 0,
+      "pending": 15,
+      "errors": 0,
+      "tokens": 0,
+      "calls": 0,
+      "failure_counts": {},
+      "routes": {
+        "policy": 15
+      },
+      "numeric_strict": 0,
+      "status_hits": 15
+    }
+  }
+}

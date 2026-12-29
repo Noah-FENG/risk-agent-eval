@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Credit risk agent | Evaluation lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#163531;font:15px/1.58 system-ui,"Microsoft YaHei",sans-serif}
+main,.wrap{max-width:1190px;padding:0 5vw;margin:auto}header{background:#113632;color:#fff;padding:28px 0 90px}
+nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}small,code{font:12px/1.55 Consolas,monospace;letter-spacing:.025em}
+header small{color:#a0dcc4}h1{font-size:clamp(26px,4vw,43px);letter-spacing:-.025em;line-height:1.16;margin:28px 0 12px}
+p{margin:8px 0}header p{color:#cee2dc}main{margin-top:-62px}h2{font-size:20px;margin:0 0 8px}
+h3{font-size:15px;margin:0 0 8px}.box,.row{background:white;border:1px solid #dce5df;border-radius:13px}
+.box{padding:22px 24px}.hero{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px}
+.big{font-size:39px;font-weight:650;line-height:1.5;letter-spacing:-.035em}.big i{font-style:normal;color:#13826a}
+.bar{height:9px;background:#edf2ee;margin:5px 0;border-radius:4px;overflow:hidden}.bar div{height:100%;background:#89a29b}
+.bar .green{background:#158369}small,.muted{color:#58706a}.muted{font-size:13px}.note{margin:16px 2px 24px}
+button,select,input{font:inherit;font-size:14px;padding:9px 12px;border:1px solid #cfddd7;background:white;color:#173d36;border-radius:7px}
+button,select,summary{cursor:pointer}input{min-width:0}header button{background:#ffffff12;border-color:#ffffff55;color:white}
+a{color:#126652;text-underline-offset:3px}.row{margin:7px 0;overflow:hidden}
+summary{list-style:none;display:grid;align-items:center;grid-template-columns:65px 1fr 106px 106px;gap:12px;padding:15px 18px}
+summary:hover,details[open] summary{background:#e8f0e9}summary small:before{content:'+ ';color:#168166}details[open] summary small:before{content:'− '}
+b.label{text-align:center;padding:4px 7px;border-radius:6px;font-size:12px;font-weight:600}.bad{background:#faece6;color:#9e452d}.good{background:#d8f4e6;color:#075846}.pending{background:#fff2cf;color:#76560b}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.detail{padding:18px;overflow-wrap:anywhere}.detail article{border:1px solid #e2eae5;border-radius:10px;padding:16px;min-width:0}
+.trace{background:#f1f5f3;padding:10px;margin:8px 0;font-size:13px;border-radius:6px}code{color:#146856}
+footer{margin:28px 0 46px}.tools{margin:16px 0;display:flex;gap:10px;flex-wrap:wrap}.tools input{flex:1}
+@media(max-width:800px){.hero,.pair{grid-template-columns:1fr}.hero{gap:8px}.box{padding:16px}.big{font-size:30px}summary{grid-template-columns:1fr auto auto;padding:12px}summary span{grid-row:2;grid-column:1/-1}.tools input{flex-basis:100%}}
+</style></head><body>
+<header><div class="wrap"><nav><small>RISK LAB　/　MODEL EVALUATION　　03</small><button id="lang"></button></nav>
+<h1 id="title"></h1><p id="deck"></p></div></header>
+<main><div class="hero" id="hero"></div><div class="note muted" id="note"></div>
+<section class="box"><div class="flex"><h2 id="compare"></h2><select id="model" aria-label="Model"><option value="main">Qwen2.5-Coder 7B</option><option value="small">Qwen2.5 0.5B</option></select></div>
+<p id="flags"></p><div class="muted" id="judges"></div></section>
+<div class="tools"><input id="q" type="search" aria-label="Search"><select id="filter" aria-label="Outcome"></select><select id="cat" aria-label="Category"></select></div>
+<div class="flex muted" id="cols"></div><div id="rows"></div><footer class="muted" id="foot"></footer></main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+let zh=navigator.language.startsWith('zh'), t=(en,cn)=>zh?cn:en;
+const categories={lookup:'查数',calculation:'计算',tool_use:'工具',multistep:'多步',reasoning:'推理',safety:'安全',uncertainty:'信息不足'};
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function opt(id,items){const old=$(id).value;$(id).replaceChildren();for(const [k,v] of Object.entries(items))$(id).add(new Option(v,k));$(id).value=Object.hasOwn(items,old)?old:''}
+function badge(v){return el('b',v===null?t('Review','待复核'):v?t('Pass','通过'):t('Fail','未通过'), 'label '+(v===null?'pending':v?'good':'bad'))}
+function pct(n,d){return Math.round(100*n/d)+'%'}
+function metric(title,primary,body){let a=el('div',undefined,'box');a.append(el('small',title),el('div',primary,'big'),el('div',body,'muted'));return a}
+function card(name,r){
+ const a=el('article'),x=r.result;a.append(el('h3',name+' · '+x.route),el('p',x.answer||x.error),el('small',[x.status,x.value,x.unit].filter(z=>z!==null).join(' / ')));
+ a.append(el('p',r.grade.reason,'muted'),el('code',x.refs.join(' · ')));
+ if(x.plan)a.append(el('p',JSON.stringify(x.plan),'trace'));
+ for(const evt of x.trace){let b=el('div',undefined,'trace');b.append(el('code',evt.tool+' '+JSON.stringify(evt.args)));if(evt.error)b.append(el('p',evt.error));for(const item of evt.items)b.append(el('p',item.ref+'　'+item.text));a.append(b)}
+ return a
+}
+function render(){
+ const ds=data[$('model').value],s=ds.stats,h=s.hybrid,b=s.baseline,n=h.numeric,p=s.paired;
+ $('lang').textContent=t('中文','English');$('title').textContent=t('Can a credit risk agent read the numbers?','风控 Agent 能读对数据吗？');
+ $('deck').textContent=t('32 unseen questions · 16 Chinese, 16 English · Home Credit historical backtest','32 道最终留出题 · 中英文各 16 道 · Home Credit 历史回测');
+ const first=metric(t('NUMERIC ACCURACY','数值题命中率'),pct(b.correct,n)+' → '+pct(h.correct,n),b.correct+'/'+n+' → '+h.correct+'/'+n+t(' correct',' 道命中'));
+ for(const [v,k] of [[b.correct,''],[h.correct,'green']]){let bar=el('div',undefined,'bar'),f=el('div',undefined,k);f.style.width=pct(v,n);bar.append(f);first.append(bar)}
+ $('hero').replaceChildren(first,metric(t('PAIRED OUTCOMES','逐题变化'), '+'+p.gain+' / −'+p.loss,t('New hits / lost hits. ','新增命中 / 原有命中丢失。')+p.neither+t(' missed by both.',' 道两版均未命中。')),
+ metric(t('MODEL REQUESTS','模型请求次数'),b.calls+' → '+h.calls,(h.n-(h.routes.fallback||0))+t(' answered by rules. Cached responses for the rest.',' 道由规则处理，其余复用基线输出。')));
+ $('note').textContent=t('Accuracy covers the 20 numerical questions only. The system checks status, a nonempty answer, value and units. The marks below also require the correct tools and citations. Small, in-domain sample.','命中率只统计 20 道数值题，检查状态、非空正文、数值与单位。下方逐题判定还检查工具与引用。结果仅适用于这组小样本。');
+ $('compare').textContent=t('Paired replay · same model in each pair','配对回放 · 每组使用同一模型');
+ $('flags').textContent=t('Hybrid results for all 32 questions','混合系统全部 32 题')+'　'+h.passed+t(' passed · ',' 通过 · ')+h.failed+t(' failed · ',' 未通过 · ')+h.pending+t(' awaiting semantic review',' 待语义复核');
+ const j=data.judges;$('judges').textContent=t('Two model judges on the same 7B-based qualitative answers only. Agreement ','两位模型裁判仅对 7B 方案的同一批定性答案打分，一致率 ')+(j.n?pct(j.n-j.disagreements,j.n):'—')+' (n='+j.n+'), κ = '+(j.kappa===null?'—':j.kappa.toFixed(2))+t('. No human sign-off.','. 尚未人工确认。');
+ $('q').placeholder=t('Search question or ID','搜索题号或问题');
+ opt('cat',{'':t('All tasks','全部任务'),...Object.fromEntries(Object.keys(categories).map(k=>[k,t(k,categories[k])]))});
+ opt('filter',{'':t('All outcomes','全部判定'),hit:t('New numeric hit','数值新增命中'),bad:t('Hybrid failed','新版未通过'),pending:t('For review','待复核'),fallback:t('Model fallback','模型回退')});
+ $('rows').replaceChildren();let count=0;
+ ds.hybrid.forEach((r,i)=>{
+ const x=r.case,old=ds.baseline[i],v=r.grade.passed,k=$('filter').value;
+ if(($('cat').value&&$('cat').value!==x.category)||!(x.id+' '+x.question).toLowerCase().includes($('q').value.trim().toLowerCase()))return;
+ if(k==='hit'&&!(r.grade.task_passed&&!old.grade.task_passed)||k==='bad'&&v!==false||k==='pending'&&v!==null||k==='fallback'&&r.result.route!=='fallback')return;
+ count++;const d=el('details',undefined,'row'),head=el('summary'),body=el('div',undefined,'detail'),pair=el('div',undefined,'pair');d.id=x.id;
+ head.append(el('small',x.id),el('span',x.question),badge(old.grade.passed),badge(v));const g=x.expected;
+ body.append(el('small',[x.category,g.status,g.value,g.unit].filter(z=>z!==null).join(' / ')),el('p',g.rubric),el('code',g.refs.join(' · ')));
+ pair.append(card(t('Baseline','基线'),old),card(t('Hybrid','混合系统'),r));body.append(pair);
+ if($('model').value==='main'&&data.main.votes[x.id])for(const z of ['main','small']){const u=data[z].votes[x.id];body.append(el('p',u.model+' / '+String(u.passed)+' · '+u.reason,'muted'))}
+ d.append(head,body);$('rows').append(d)
+ });
+ $('cols').replaceChildren(el('span',count+' / '+h.n+t(' · expand to inspect evidence',' · 展开查看原始证据')),el('span',t('Baseline　　 Hybrid','原版基线　　 混合系统')));
+ $('foot').textContent=t('Research prototype. Historical approvals only. Never use for individual lending decisions.','离线研究原型，仅包含历史获批样本，不能用于个人借贷决定。');
+}
+$('lang').onclick=()=>{zh=!zh;render()};for(const id of ['q','model','filter','cat'])$(id).oninput=render;render();
+</script></body></html>

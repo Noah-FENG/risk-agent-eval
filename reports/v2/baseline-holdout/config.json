@@ -1,0 +1,10 @@
+{
+  "dataset": "holdout",
+  "model": "qwen-local",
+  "endpoint": "http://127.0.0.1:18765/v1",
+  "workers": 2,
+  "fingerprint": "d537e2c4e0cd8291581b1b9ff48bc870e0f567d1c48feb629e2be27dc0e5f7d4",
+  "reuse": false,
+  "format": "schema",
+  "n": 32
+}
