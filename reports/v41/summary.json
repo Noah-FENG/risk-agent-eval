@@ -1,0 +1,104 @@
+{
+  "diagnostic": {
+    "v36": {
+      "n": 48,
+      "passed": 12,
+      "both": 4,
+      "answered_failed": 27,
+      "no_answer": 9,
+      "value_unit": 14,
+      "zh": 5,
+      "en": 7,
+      "by_group": {
+        "basic": 7,
+        "composition": 4,
+        "stress": 1
+      }
+    },
+    "v40": {
+      "n": 48,
+      "passed": 18,
+      "both": 6,
+      "answered_failed": 20,
+      "no_answer": 10,
+      "value_unit": 20,
+      "zh": 9,
+      "en": 9,
+      "by_group": {
+        "basic": 10,
+        "composition": 7,
+        "stress": 1
+      }
+    },
+    "v41": {
+      "n": 48,
+      "passed": 33,
+      "both": 16,
+      "answered_failed": 0,
+      "no_answer": 15,
+      "value_unit": 33,
+      "zh": 16,
+      "en": 17,
+      "by_group": {
+        "basic": 16,
+        "composition": 16,
+        "stress": 1
+      }
+    }
+  },
+  "followup": {
+    "v36": {
+      "n": 24,
+      "passed": 4,
+      "both": 1,
+      "answered_failed": 19,
+      "no_answer": 1,
+      "value_unit": 4,
+      "zh": 2,
+      "en": 2,
+      "by_group": {
+        "basic": 1,
+        "composition": 2,
+        "stress": 1
+      }
+    },
+    "v40": {
+      "n": 24,
+      "passed": 4,
+      "both": 1,
+      "answered_failed": 19,
+      "no_answer": 1,
+      "value_unit": 5,
+      "zh": 2,
+      "en": 2,
+      "by_group": {
+        "basic": 1,
+        "composition": 2,
+        "stress": 1
+      }
+    },
+    "v41": {
+      "n": 24,
+      "passed": 17,
+      "both": 7,
+      "answered_failed": 3,
+      "no_answer": 4,
+      "value_unit": 17,
+      "zh": 8,
+      "en": 9,
+      "by_group": {
+        "basic": 5,
+        "composition": 8,
+        "stress": 4
+      }
+    }
+  },
+  "original": {
+    "public": 154,
+    "paired": 100,
+    "qualitative": 84
+  },
+  "human": null,
+  "review_version": "21db78e48cba6f4e16fa",
+  "planner_sha256": "94f11d621679d8a7553c650c93fd2361661e2d005ffdc9dc36b660d54922aa5c"
+}

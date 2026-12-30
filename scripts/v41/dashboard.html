@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Agent Eval · V4.1 新题评测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#19354a;font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:#112e43;color:white}header>div,main{width:min(1160px,94%);margin:auto}
+header>div,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header>div{padding:15px 0}a{color:inherit}.right{margin-left:auto}
+header strong{font-size:17px}h1{font-size:26px;margin:22px 0 8px}h2{font-size:17px;margin:0 0 10px}p{margin:8px 0}
+button,select,input{background:white;color:inherit;font:inherit;padding:7px 14px;border:1px solid #cbd8df;border-radius:7px;cursor:pointer}
+button[aria-pressed=true]{background:#143b52;color:white;border-color:#143b52}
+input{flex:1;min-width:155px;cursor:text}button:hover,select:hover{border-color:#0b8273}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+section,article{padding:16px 19px;background:white;border:1px solid #dce4e7;border-radius:12px;min-width:0}
+small,.muted{color:#536e7e;font-size:13px}big{font-size:28px;font-weight:700;letter-spacing:.5px}.green{color:#047363}.red{color:#af4717}
+.track{height:8px;border-radius:9px;background:#dce4e8;display:flex;overflow:hidden;margin:10px 0}.yes{background:#0c8777}.no{background:#cf6734}
+.tag{font-size:12px;display:inline-block;color:#d3eeee;background:#285067;padding:2px 8px;border-radius:5px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;margin:16px 0;align-items:start}
+.side a{display:block;color:#0b6f66;margin:10px 0;padding:9px 12px;background:#edf6f3;border-radius:7px;text-decoration:none}
+.item{width:100%;text-align:left;border:0;border-radius:0;background:none;border-bottom:1px solid #dce4e7;display:flex;gap:10px;align-items:start;padding:10px 6px}
+.item b{min-width:80px}.item span:nth-child(2){flex:1}.item:hover,.active{background:#eaf6f3}
+#list{max-height:300px;overflow:auto;margin-top:8px}#detail{margin-top:16px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:265px;overflow:auto;font-size:12px}
+details{margin-top:8px}summary{cursor:pointer;color:#116558}.metric{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:baseline}
+.panel{padding:12px;background:#f3f6f7;border-radius:8px}
+footer{margin:20px 0}#compare article{background:#f9fbfb;padding:12px}
+@media(max-width:850px){.split{grid-template-columns:1fr}.grid{gap:6px}section,article{padding:11px}button{padding:7px 10px}h1{font-size:21px}}
+@media(max-width:615px){.grid{grid-template-columns:1fr}.item{display:block}.item b{display:block}.item span:last-child{display:block}big{font-size:22px}header small{display:none}}
+</style>
+<header><div><strong>Risk Agent Eval</strong><span class="tag">V4.1</span><a class="right" href="../v4/index.html">原始回归评测 ↗</a></div></header>
+<main><h1>新题评测与人工复核</h1>
+<nav><button id="followup">锁定后复测 · 24 题</button><button id="diagnostic">首轮诊断与修复 · 48 题</button></nav>
+<p class="muted" id="note"></p>
+<div class="grid" id="metrics"></div>
+<div class="split">
+<section>
+<h2>逐题核对</h2>
+<div class="row"><select id="state" aria-label="按 V4.1 结果筛选"><option>全部结果</option><option>作答未通过</option><option>未作答</option><option>通过</option><option>新增通过</option></select>
+<select id="group" aria-label="意图"><option value="">全部任务</option><option value="basic">基础计算</option><option value="composition">组合查询</option><option value="stress">复杂边界</option></select>
+<input type="search" id="search" placeholder="搜索题号或问法" aria-label="搜索"><small id="count"></small></div>
+<div id="list"></div>
+</section>
+<article class="side"><h2>双人盲评 · 待开展</h2>
+<p>先独立评相同的 12 道试评题，也可以继续完成全部 84 题。请分别分发下方两个离线文件。</p>
+<a href="review-A.html">评审 A　打开独立评审表 ↗</a>
+<a href="review-B.html">评审 B　打开独立评审表 ↗</a>
+<small>尚未收录真人评审。两人均已标注的题目才计入一致率和 Cohen’s κ。分歧题进入仲裁。</small>
+</article></div>
+<section id="detail"></section>
+<footer class="muted">两批题目均由 AI 辅助设计，按批次报告。结果只衡量这组历史周报任务。 · <a href="summary.json">汇总数据</a> · <a href="../../docs/V41.md">方法与限制</a></footer></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),{groups,report}=JSON.parse($('data').textContent)
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const keys=['v36','v40','v41'],names={v36:'V3.6',v40:'V4.0',v41:'V4.1'}
+const status=x=>x.passed?'通过':x.status==='answer'?'作答未通过':'未作答'
+const mark=x=>'<span class="'+(x.passed?'green':x.status==='answer'?'red':'muted')+'">'+status(x)+'</span>'
+let batch,visible
+function openBatch(name){
+ batch=name
+ for(const g of Object.keys(groups))$(g).setAttribute('aria-pressed',g===batch)
+ $('note').textContent=batch==='followup'?'冻结 V4.1 后编写 12 对中英文问法。参考值用 SQLite 计算。任务与第一批有重叠，两批分开报告。':'首轮用 24 对问题测试冻结的 V3.6 和 V4.0。V4.1 已参考这批错例，其结果只表示同题修复效果。'
+ $('metrics').innerHTML=keys.map(k=>{
+ const m=report[batch][k],n=m.n
+ return '<article><div class="metric"><b>'+names[k]+' · 严格通过</b><big>'+m.passed+' / '+n+'</big></div><div class="track"><div class="yes" style="width:'+100*m.passed/n+'%"></div><div class="no" style="width:'+100*m.answered_failed/n+'%"></div></div><div class="row"><b class="green">通过 '+m.passed+'</b><span class="red">作答未通过 '+m.answered_failed+'</span><span>未作答 '+m.no_answer+'</span></div><small>中文 '+m.zh+' · 英文 '+m.en+' · 两种语言均通过 '+m.both+' / '+n/2+' 对</small></article>'}).join('')
+ $('group').value='';$('search').value='';$('state').selectedIndex=0;filter()
+}
+function filter(){
+ const t=$('state').value,g=$('group').value,s=$('search').value.toLowerCase().trim()
+ visible=groups[batch].filter(r=>(!g||g===r.category)&&[r.id,r.question].join(' ').toLowerCase().includes(s)&&(t==='全部结果'||status(r.v41)===t||t==='新增通过'&&r.v41.passed&&!r.v40.passed))
+ $('count').textContent=visible.length+' 题'
+ $('list').innerHTML=visible.map(r=>'<button class="item" data-id="'+r.id+'"><b>'+r.id+'</b><span>'+esc(r.question)+'</span>'+mark(r.v41)+'</button>').join('')
+ $('list').scrollTop=0;select(visible[0]?.id)
+}
+function select(id){
+ const r=visible.find(r=>r.id===id)
+ document.querySelectorAll('.item').forEach(b=>b.classList.toggle('active',b.dataset.id===id))
+ if(!r){$('detail').textContent='未找到匹配题目';return}
+ const e=r.expected
+ $('detail').innerHTML='<h2>'+r.id+'　'+esc(r.question)+'</h2><div class="panel"><b>参考值　'+esc(e.value)+' '+e.unit+'</b><br>'+esc(e.rubric)+'<br><small>应覆盖 '+e.refs.length+' 周 · '+e.refs[0]+' → '+e.refs.at(-1)+'</small></div><div class="grid" id="compare">'+keys.map(k=>{
+ const x=r[k];return '<article><b>'+names[k]+'　</b>'+mark(x)+'<p>'+esc(x.answer.split(' ('+x.refs[0])[0])+'</p><small>'+esc(x.reason||x.failed.join(' · ')||x.route)+'</small><details><summary>查看计划、调用及完整引用</summary><pre>'+esc(JSON.stringify(x,null,2))+'</pre></details></article>'
+ }).join('')+'</div>'
+}
+for(const g of Object.keys(groups))$(g).onclick=()=>openBatch(g)
+for(const id of ['group','state','search'])$(id).oninput=filter
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.id)}
+openBatch('followup')
+</script></html>

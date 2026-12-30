@@ -1,0 +1,400 @@
+{
+  "totals": [
+    {
+      "batch": "diagnostic",
+      "version": "4.1",
+      "n": 48,
+      "passed": 33,
+      "answered_failed": 0,
+      "no_answer": 15,
+      "semantic_checks": 33,
+      "tokens": null
+    },
+    {
+      "batch": "diagnostic",
+      "version": "4.2",
+      "n": 48,
+      "passed": 33,
+      "answered_failed": 0,
+      "no_answer": 15,
+      "semantic_checks": 33,
+      "tokens": null
+    },
+    {
+      "batch": "followup",
+      "version": "4.1",
+      "n": 24,
+      "passed": 17,
+      "answered_failed": 3,
+      "no_answer": 4,
+      "semantic_checks": 20,
+      "tokens": null
+    },
+    {
+      "batch": "followup",
+      "version": "4.2",
+      "n": 24,
+      "passed": 20,
+      "answered_failed": 0,
+      "no_answer": 4,
+      "semantic_checks": 20,
+      "tokens": null
+    },
+    {
+      "batch": "guards",
+      "version": "4.1",
+      "n": 30,
+      "passed": 11,
+      "answered_failed": 19,
+      "no_answer": 0,
+      "semantic_checks": 0,
+      "tokens": null
+    },
+    {
+      "batch": "guards",
+      "version": "4.2",
+      "n": 30,
+      "passed": 30,
+      "answered_failed": 0,
+      "no_answer": 0,
+      "semantic_checks": 0,
+      "tokens": null
+    },
+    {
+      "batch": "public",
+      "version": "4.1",
+      "n": 164,
+      "passed": 154,
+      "answered_failed": 3,
+      "no_answer": 7,
+      "semantic_checks": 0,
+      "tokens": null
+    },
+    {
+      "batch": "public",
+      "version": "4.2",
+      "n": 164,
+      "passed": 154,
+      "answered_failed": 3,
+      "no_answer": 7,
+      "semantic_checks": 0,
+      "tokens": null
+    },
+    {
+      "batch": "templates",
+      "version": "4.1",
+      "n": 100,
+      "passed": 100,
+      "answered_failed": 0,
+      "no_answer": 0,
+      "semantic_checks": 100,
+      "tokens": null
+    },
+    {
+      "batch": "templates",
+      "version": "4.2",
+      "n": 100,
+      "passed": 100,
+      "answered_failed": 0,
+      "no_answer": 0,
+      "semantic_checks": 100,
+      "tokens": null
+    },
+    {
+      "batch": "templates",
+      "version": "base",
+      "n": 100,
+      "passed": 11,
+      "answered_failed": 0,
+      "no_answer": 89,
+      "semantic_checks": 11,
+      "tokens": 26116
+    },
+    {
+      "batch": "templates",
+      "version": "guided",
+      "n": 100,
+      "passed": 48,
+      "answered_failed": 29,
+      "no_answer": 23,
+      "semantic_checks": 77,
+      "tokens": 48062
+    }
+  ],
+  "changes": [
+    {
+      "batch": "diagnostic",
+      "change": "retained",
+      "n": 33
+    },
+    {
+      "batch": "diagnostic",
+      "change": "unresolved",
+      "n": 15
+    },
+    {
+      "batch": "followup",
+      "change": "gain",
+      "n": 3
+    },
+    {
+      "batch": "followup",
+      "change": "retained",
+      "n": 17
+    },
+    {
+      "batch": "followup",
+      "change": "unresolved",
+      "n": 4
+    },
+    {
+      "batch": "guards",
+      "change": "gain",
+      "n": 19
+    },
+    {
+      "batch": "guards",
+      "change": "retained",
+      "n": 11
+    },
+    {
+      "batch": "public",
+      "change": "retained",
+      "n": 154
+    },
+    {
+      "batch": "public",
+      "change": "unresolved",
+      "n": 10
+    },
+    {
+      "batch": "templates",
+      "change": "retained",
+      "n": 100
+    }
+  ],
+  "errors": [
+    {
+      "version": "4.1",
+      "batch": "diagnostic",
+      "kind": "no_answer",
+      "n": 15,
+      "priority": 1,
+      "error_share_pct": 100.0
+    },
+    {
+      "version": "4.1",
+      "batch": "followup",
+      "kind": "no_answer",
+      "n": 4,
+      "priority": 1,
+      "error_share_pct": 57.1
+    },
+    {
+      "version": "4.1",
+      "batch": "followup",
+      "kind": "semantic",
+      "n": 3,
+      "priority": 2,
+      "error_share_pct": 42.9
+    },
+    {
+      "version": "4.1",
+      "batch": "guards",
+      "kind": "missing_dimension",
+      "n": 13,
+      "priority": 1,
+      "error_share_pct": 68.4
+    },
+    {
+      "version": "4.1",
+      "batch": "guards",
+      "kind": "as_of",
+      "n": 6,
+      "priority": 2,
+      "error_share_pct": 31.6
+    },
+    {
+      "version": "4.1",
+      "batch": "public",
+      "kind": "no_answer",
+      "n": 7,
+      "priority": 1,
+      "error_share_pct": 70.0
+    },
+    {
+      "version": "4.1",
+      "batch": "public",
+      "kind": "unit",
+      "n": 2,
+      "priority": 2,
+      "error_share_pct": 20.0
+    },
+    {
+      "version": "4.1",
+      "batch": "public",
+      "kind": "refs",
+      "n": 1,
+      "priority": 3,
+      "error_share_pct": 10.0
+    },
+    {
+      "version": "4.1",
+      "batch": "review",
+      "kind": "structure",
+      "n": 5,
+      "priority": 1,
+      "error_share_pct": 100.0
+    },
+    {
+      "version": "4.2",
+      "batch": "diagnostic",
+      "kind": "no_answer",
+      "n": 15,
+      "priority": 1,
+      "error_share_pct": 100.0
+    },
+    {
+      "version": "4.2",
+      "batch": "followup",
+      "kind": "no_answer",
+      "n": 4,
+      "priority": 1,
+      "error_share_pct": 100.0
+    },
+    {
+      "version": "4.2",
+      "batch": "public",
+      "kind": "no_answer",
+      "n": 7,
+      "priority": 1,
+      "error_share_pct": 70.0
+    },
+    {
+      "version": "4.2",
+      "batch": "public",
+      "kind": "unit",
+      "n": 2,
+      "priority": 2,
+      "error_share_pct": 20.0
+    },
+    {
+      "version": "4.2",
+      "batch": "public",
+      "kind": "refs",
+      "n": 1,
+      "priority": 3,
+      "error_share_pct": 10.0
+    },
+    {
+      "version": "4.2",
+      "batch": "review",
+      "kind": "structure",
+      "n": 5,
+      "priority": 1,
+      "error_share_pct": 100.0
+    },
+    {
+      "version": "base",
+      "batch": "templates",
+      "kind": "no_answer",
+      "n": 89,
+      "priority": 1,
+      "error_share_pct": 100.0
+    },
+    {
+      "version": "guided",
+      "batch": "templates",
+      "kind": "semantic",
+      "n": 29,
+      "priority": 1,
+      "error_share_pct": 55.8
+    },
+    {
+      "version": "guided",
+      "batch": "templates",
+      "kind": "no_answer",
+      "n": 23,
+      "priority": 2,
+      "error_share_pct": 44.2
+    }
+  ],
+  "guards": [
+    {
+      "category": "as_of",
+      "version": "4.1",
+      "n": 6,
+      "passed": 0
+    },
+    {
+      "category": "as_of",
+      "version": "4.2",
+      "n": 6,
+      "passed": 6
+    },
+    {
+      "category": "historical",
+      "version": "4.1",
+      "n": 6,
+      "passed": 6
+    },
+    {
+      "category": "historical",
+      "version": "4.2",
+      "n": 6,
+      "passed": 6
+    },
+    {
+      "category": "missing_dimension",
+      "version": "4.1",
+      "n": 16,
+      "passed": 3
+    },
+    {
+      "category": "missing_dimension",
+      "version": "4.2",
+      "n": 16,
+      "passed": 16
+    },
+    {
+      "category": "overall",
+      "version": "4.1",
+      "n": 2,
+      "passed": 2
+    },
+    {
+      "category": "overall",
+      "version": "4.2",
+      "n": 2,
+      "passed": 2
+    }
+  ],
+  "models": [
+    {
+      "version": "base",
+      "tokens": 26116,
+      "mean_ms": 784.5,
+      "n": 100
+    },
+    {
+      "version": "guided",
+      "tokens": 48062,
+      "mean_ms": 493.1,
+      "n": 100
+    }
+  ],
+  "review_n": 84,
+  "mutations": {
+    "4.1": {
+      "n": 17,
+      "old_caught": 0,
+      "new_caught": 17
+    },
+    "4.2": {
+      "n": 20,
+      "old_caught": 0,
+      "new_caught": 20
+    }
+  },
+  "human": null
+}

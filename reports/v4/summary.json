@@ -1,0 +1,194 @@
+{
+  "multi": {
+    "n": 44,
+    "old": {
+      "passed": 11,
+      "answered_failed": 26,
+      "no_answer": 7
+    },
+    "new": {
+      "passed": 36,
+      "answered_failed": 3,
+      "no_answer": 5
+    },
+    "gains": [
+      "U002",
+      "U003",
+      "U004",
+      "U009",
+      "U010",
+      "U011",
+      "U012",
+      "U013",
+      "U017",
+      "U019",
+      "U020",
+      "U021",
+      "U022",
+      "U023",
+      "U024",
+      "T003",
+      "T007",
+      "T009",
+      "T010",
+      "T011",
+      "T013",
+      "T015",
+      "T017",
+      "T019",
+      "T020"
+    ],
+    "losses": []
+  },
+  "core": {
+    "n": 120,
+    "old": {
+      "passed": 116,
+      "answered_failed": 2,
+      "no_answer": 2
+    },
+    "new": {
+      "passed": 118,
+      "answered_failed": 0,
+      "no_answer": 2
+    },
+    "gains": [
+      "N007",
+      "N022"
+    ],
+    "losses": []
+  },
+  "paired": {
+    "n": 100,
+    "old": {
+      "passed": 65,
+      "answered_failed": 35,
+      "no_answer": 0,
+      "both": 30,
+      "passed_zh": 30,
+      "passed_en": 35
+    },
+    "new": {
+      "passed": 100,
+      "answered_failed": 0,
+      "no_answer": 0,
+      "both": 50,
+      "passed_zh": 50,
+      "passed_en": 50
+    },
+    "base": {
+      "passed": 11,
+      "answered_failed": 0,
+      "no_answer": 89,
+      "both": 5,
+      "passed_zh": 6,
+      "passed_en": 5
+    },
+    "guided": {
+      "passed": 48,
+      "answered_failed": 29,
+      "no_answer": 23,
+      "both": 17,
+      "passed_zh": 21,
+      "passed_en": 27
+    },
+    "gains": [
+      "P00-zh",
+      "P01-zh",
+      "P02-zh",
+      "P03-zh",
+      "P04-zh",
+      "P10-zh",
+      "P10-en",
+      "P11-zh",
+      "P11-en",
+      "P12-zh",
+      "P12-en",
+      "P13-zh",
+      "P13-en",
+      "P14-zh",
+      "P14-en",
+      "P30-zh",
+      "P30-en",
+      "P31-zh",
+      "P31-en",
+      "P32-zh",
+      "P32-en",
+      "P33-zh",
+      "P33-en",
+      "P34-zh",
+      "P34-en",
+      "P90-zh",
+      "P90-en",
+      "P91-zh",
+      "P91-en",
+      "P92-zh",
+      "P92-en",
+      "P93-zh",
+      "P93-en",
+      "P94-zh",
+      "P94-en"
+    ],
+    "losses": []
+  },
+  "review": {
+    "n": 84,
+    "old": {
+      "structural_failures": 5,
+      "pending": 79
+    },
+    "new": {
+      "structural_failures": 5,
+      "pending": 79
+    }
+  },
+  "archive": {
+    "base_request_sha256": "3da48c3a6662c3b124faf9295756c9f724d081b3a66481fa8372c415871e5986",
+    "base_records_sha256": "e7947ef6eccd3f20466196584d8252fee3b4cc616f13ce51eb72c42c64dd1fbd",
+    "guided_request_sha256": "1697c0a88ff7cfd197d6a17157428d5ed7d858d4f1d459bb0e116c2cc46d03a7",
+    "guided_records_sha256": "91b6c6e1698860c1fca8f7a8f19e97f0a6a9e5bb1743b154f2394ec1ca7e668a"
+  },
+  "snapshot": {
+    "data/cards.json": "25af2e6b3ff7de75ee9c44c7e15bfd49cdc225ef9f2642dc361546c7a8bc336f",
+    "data/monitoring_alerts.csv": "6984eb8f16bd52a1dae81d475fdb5998fdb3a4ec90abf78ca99bda0d495b5a17",
+    "data/monitoring_weekly.csv": "92cec429175452f985f7b49d7e0a772113eb779ebe272f9107585bb7d95ef1f6",
+    "data/strategy_key_numbers.csv": "46ab0a90ee074bde51ca461d7c00702afb9ea40a55e17e7355ef8c20abc3064a",
+    "riskagent/__init__.py": "c812752807c00784f601052e8a30ba1511c1f9adde836a5150f51871f3598c70",
+    "riskagent/__main__.py": "df1ea8a7fc02e71eddebe83bded6a1c2331fd8c16fee04490b0b7b43533ed95a",
+    "riskagent/agent.py": "2b2bd5e60c4ebedcf062290c016de3ec96fb9e856075feaa5bbc1d5b3cbba60e",
+    "riskagent/boundary.py": "25943d824cc3d67c7b37df8d00635693d2bfd41346615fd5550d5dcf7cf2f9d4",
+    "riskagent/calibrate.py": "617d2642f898cb13096330f3bf4d4367da77e7688d6d0d6fa53aeb355963a62e",
+    "riskagent/dashboard.py": "c3cdfe9b86b87c626bc7d1f42450210fbef4f216e9f736966204ff4643d1a1e5",
+    "riskagent/experiment.py": "707e06ca8f6283aa03c16a0c5001ca2e7b08e31c4f05a735c6a4056c4d6187f7",
+    "riskagent/explain.py": "7668b58d864cdc7aa0f44c40d22cc7498d8f58ddfd4b7f2575426c95e6c47d5a",
+    "riskagent/extended.py": "04ffdc99ca7c06ed6d0e6b8e71fb43ffcbe8bd320dea659b84d493efbb6f0cb9",
+    "riskagent/formulas.py": "b75970d05a480c03fc625154a435038cb842b89f5d74913ee8e82d5e399f637e",
+    "riskagent/grading.py": "36a35170cbda2fde2a2f238d8fb6a10dc8e588a387bc2dcc079022b4323124fd",
+    "riskagent/guarded.py": "d1d30a40d189fb767c3319ac0aeb395075184afd4fb43b1e5dfd5cdd206325b4",
+    "riskagent/hybrid.py": "1301d2efb4668b7db062280fd486cbcff731a5944c51421a5c14fad52a4f4c0c",
+    "riskagent/pipeline.py": "24ce19debcc90a680050045b9647295e621402c4acf45df59c1c2a962eaa3748",
+    "riskagent/planner.py": "fb9fd09c5f460b06f06f1b7a3df95d1feb9e5f96b75a3ba6e1d4f7c8a5a72e52",
+    "riskagent/policy.py": "0304f46413aa40027e379416af2506128e1bdcc7bbfa34a713023133dafc5b3b",
+    "riskagent/preflight.py": "e3d1dd6d4434f2cebf8181a6f6afd40953582dd28512e0b2c91c365eef206679",
+    "riskagent/program.py": "25ac7d5a8270854009818df22bc645b30e2cd3e2c3728959eeeded1b8625c99e",
+    "riskagent/quant.py": "1c054d485a15c247619750c35944efd83147e332071d3be2c4f9e496a5b76a0b",
+    "riskagent/release.py": "90b4e5f7d40090047033ff6a7144e1cc3200836823b1cacf4106076107219bd9",
+    "riskagent/report.py": "9bac91c06a530d51b54df6e6d7ade4ebbb0dc8c2bb117d180f00875aa08e1fbe",
+    "riskagent/review.py": "7f3e942e68d4cb4d4f4ce47ed13a24e303e36f63f34e54239d6408d82657b63f",
+    "riskagent/series.py": "34b33e89b451226581b8512b2e9d2c29ca027e72561e8979f39772d96fbc00b5",
+    "riskagent/study.py": "cc4a4eb2049d8e290f36b17f5d442ddd6efb08c9b6f1f7cdab174b77abe61bbf",
+    "riskagent/tools.py": "a700a06920e8e62adf08479fd78071f4b97e7ccc8bb5a96135373b7489d8a1c0",
+    "riskagent/typed.py": "d765ef776e85900b56ef09d4b88b5389ba21f5233e44e34cfcac3982e3ccc873",
+    "riskagent/v34.py": "1ec28b24360e235b74f552005dffc4e0cc52eb4c76c1cfe86b7bc54723cd630e",
+    "riskagent/v4/__init__.py": "db16e124b2d9e8cf86eabf2ae4e979fd4faf593b5089dfa34567f1fbc6a17a62",
+    "riskagent/v4/__main__.py": "fde20713b5128ae121e23c0853d2967c09ccdc4e444b2eaf7024f1bcf57134a5",
+    "riskagent/v4/challenge.py": "8304ed36805457692f19fde318bcde0c27ecf8db06a585af1d99f73e084c4e16",
+    "riskagent/v4/comparison.py": "f52b08c9cb01d9574abff2ec666f9e28ca99b53434c1c0213c7f9390c5526fed",
+    "riskagent/v4/compiler.py": "e8971172bf5111036173449e88586411e2c07aefd83866af94abd76154dd8562",
+    "riskagent/v4/model.py": "c5c6e79728d3b13b12957d36670fdde1d646a7d46e9551c34811ce5dc3428a44",
+    "riskagent/v4/plan.py": "f8e2e6b6a6496ccc0beeb63fd21a8995ff1619ad9dea24783bf493b70d74c065",
+    "riskagent/v4/probes.py": "53dc68b189c56e6b7fe66983241d4e8fe816aa528c40764e9af4358237145345",
+    "riskagent/v4/quality.py": "d61715d5a673cd4734325726b1886dbb0348508ec0f9c82dcc53cdebd4976a4f",
+    "riskagent/v4/replay.py": "3470bcd03ca817e9a87cda1743dc3b8fffc98e348f0de07470b748e75a295b79"
+  }
+}

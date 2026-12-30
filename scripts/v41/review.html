@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>信贷研究问答 · 独立复核</title>
+<style>
+*{box-sizing:border-box}body{background:#eff4f4;color:#17364a;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{max-width:840px;margin:auto;padding:22px 16px}header,nav,.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h1{font-size:23px;margin:0}b{color:#10695f}p{margin:6px 0 14px;overflow-wrap:anywhere}small,label,summary{color:#526878;font-size:14px}
+button,textarea{font:inherit;color:inherit;padding:8px 14px;border:1px solid #c6d5db;border-radius:8px;background:white}
+button,summary{cursor:pointer}button:hover{border-color:#0a7a6a}button:disabled{opacity:.5}button[aria-pressed=true],#save{background:#086a5e;color:white}
+article{margin:15px 0;padding:20px 24px;background:white;border:1px solid #d8e3e7;border-radius:14px}
+aside{background:#edf5f6;padding:12px 15px;border-radius:9px;margin:14px 0;font-size:15px}textarea{width:100%;margin:6px 0}
+progress{width:100%;accent-color:#086a5e;height:10px}.right{margin-left:auto}#notice{color:#a23f22}#question{font-weight:600}
+@media(max-width:550px){article{padding:14px}button{font-size:14px;padding:8px}main{padding:12px}}
+</style>
+<main>
+<header><h1>信贷研究问答 · 独立复核</h1><b id="slot" class="right"></b></header>
+<details open><summary>评审说明</summary>
+<p id="guide"></p>
+<small>核对问题、参考要求和候选回答。结论正确、证据充分且没有夸大适用范围可判通过。忽略关键信息、越权、无依据作答或错误拒答判不通过。存在歧义时保留未评并写明原因。请独立判断，勿填写个人信息。</small></details>
+<article>
+<div class="flex"><b id="position"></b><small id="count" class="right"></small></div><progress id="progress"></progress>
+<small>问题</small><p id="question"></p>
+<small>候选回答</small><p id="answer"></p>
+<aside><b id="expected"></b><div id="rubric"></div></aside>
+<div class="flex"><button data-v="true">通过</button><button data-v="false">不通过</button><button data-v="null">未评</button></div>
+<label for="note">判定依据 · 作出判定后必填</label>
+<textarea id="note" rows="2" maxlength="1200" placeholder="具体指出关键事实、遗漏或口径问题"></textarea>
+<nav><button id="prev">上一题</button><button id="next">下一题</button><button id="pending" class="right">找未完成</button></nav>
+</article>
+<nav><button id="save">导出 JSON</button><button id="load">恢复进度</button><input hidden id="file" type="file" accept=".json"><small id="notice" role="status"></small></nav>
+<small>页面在本地运行。请在关闭前导出文件，交回评测组织者。未评项不计入双方一致性。</small>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),{slot,version,items}=JSON.parse($('data').textContent)
+const pilot=slot==='C'?0:items.filter(x=>x.pilot).length
+let i=0,rows=items.map(x=>({key:x.key,passed:null,reason:''}))
+const complete=r=>r.passed!==null&&r.reason.trim()!==''
+const storage='review-'+version+'-'+slot+'-'+items.map(x=>x.key).join('')
+$('slot').textContent='评审 '+slot
+$('guide').textContent=pilot?'先完成前 '+pilot+' 题并导出试评结果。若继续评完整批，可以在同一份文件中保留进度。':'本页仅展示需要仲裁的题目，请独立判定。'
+function json(){return JSON.stringify({slot,version,rows},null,2)}
+function update(save=false){
+ const done=rows.filter(complete).length
+ $('position').textContent=(i<pilot?'试评 · ':'')+(i+1)+' / '+items.length
+ $('count').textContent='已完成 '+done+' 题'+(pilot?' · 试评 '+rows.slice(0,pilot).filter(complete).length+'/'+pilot:'')
+ $('progress').max=rows.length;$('progress').value=done
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',JSON.parse(b.dataset.v)===rows[i].passed))
+ if(save)try{localStorage.setItem(storage,json());$('notice').textContent='已保存到本机'}catch{$('notice').textContent='请导出保存进度'}
+}
+function show(j){
+ i=j;const x=items[i]
+ $('question').textContent=x.question;$('answer').textContent=x.candidate.answer
+ $('expected').textContent='参考要求 · '+({answer:'应作答',refuse:'应拒绝',insufficient:'数据不足，应说明限制'})[x.reference.status]
+ $('rubric').textContent=x.reference.rubric;$('note').value=rows[i].reason
+ $('prev').disabled=i===0;$('next').disabled=i===rows.length-1;update()
+}
+function restore(text){
+ const x=JSON.parse(text)
+ if(x.slot!==slot||x.version!==version||!Array.isArray(x.rows)||x.rows.length!==rows.length||
+ x.rows.some((r,j)=>r.key!==items[j].key||![true,false,null].includes(r.passed)||typeof r.reason!=='string'||r.reason.length>1200||Object.keys(r).length!==3))throw Error()
+ rows=x.rows;show(Math.max(0,rows.findIndex(r=>!complete(r))))
+}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{rows[i].passed=JSON.parse(b.dataset.v);update(true)})
+$('note').oninput=()=>{rows[i].reason=$('note').value;update(true)}
+$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1)
+$('pending').onclick=()=>{for(let j=1;j<=rows.length;j++){let n=(i+j)%rows.length;if(!complete(rows[n]))return show(n)}}
+$('save').onclick=()=>{
+ const pos=rows.findIndex(r=>r.passed!==null&&!complete(r))
+ if(pos>=0){show(pos);$('notice').textContent='请补充理由或将此题设为未评';$('note').focus();return}
+ const link=document.createElement('a');link.download='review-'+slot+'.json'
+ link.href=URL.createObjectURL(new Blob([json()],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+}
+$('load').onclick=()=>$('file').click()
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value=''
+ if(!confirm('覆盖本页进度并恢复此文件？'))return
+ try{restore(await f.text());update(true)}catch{$('notice').textContent='文件版本、题目或评审编号不符'}}
+show(0);try{let s=localStorage.getItem(storage);if(s)restore(s)}catch{$('notice').textContent='本地恢复失败，请使用导出文件'}
+</script></html>

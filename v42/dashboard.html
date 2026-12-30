@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Agent Eval · 数据质量与运营</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#173449;font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}main,header>div{width:min(1180px,94%);margin:auto}
+header{background:#102f43;color:white}header>div,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div{padding:16px 0}header strong{font-size:17px}.right{margin-left:auto}
+a{color:inherit}h1{font-size:25px;margin:22px 0 12px}h2{font-size:17px;margin:0 0 10px}
+button,select,input{border:1px solid #cbd9dc;border-radius:7px;background:white;color:inherit;font:inherit;cursor:pointer;padding:7px 12px}
+button[aria-pressed=true]{background:#183e56;color:white;border-color:#183e56}button:hover{border-color:#048072}input{min-width:130px;flex:1;cursor:text}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+section,article{background:white;border:1px solid #dae4e7;border-radius:12px;padding:16px 19px;min-width:0}big{font-size:27px;font-weight:700;display:block}small,.muted{font-size:13px;color:#536979}.teal{color:#00746a}.rust{color:#a74719}
+.pill{font-size:12px;background:#305468;padding:2px 8px;border-radius:6px}.split{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:14px;margin:14px 0}
+.track{display:flex;height:7px;margin:6px 0 12px;background:#e3e8eb;border-radius:6px;overflow:hidden}.bar{background:#078477}
+table{width:100%;border-collapse:collapse;text-align:right}td,th{border-bottom:1px solid #e3ebed;padding:6px 3px}td:first-child,th:first-child{text-align:left}
+#list{max-height:350px;overflow:auto;margin-top:12px}.item{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;border:none;border-bottom:1px solid #dce7ea;border-radius:0;padding:11px 7px}
+.item span{flex:1}.item strong{min-width:78px}.item:hover,.active{background:#eaf6f4}
+.content{padding:12px;background:#f2f6f7;overflow-wrap:anywhere;border-radius:8px;margin:8px 0;max-height:195px;overflow:auto}
+#review a{color:#066e68;background:#edf5f4;padding:8px 12px;display:inline-block;margin:6px 8px 0 0;border-radius:8px;text-decoration:none}
+#detail{overflow-wrap:anywhere}footer{padding:8px 0 30px}
+@media(max-width:850px){.split{grid-template-columns:1fr}.grid{gap:6px}section,article{padding:12px}big{font-size:22px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}big{display:inline-block;margin:0 10px}nav{gap:5px}button{padding:7px}h1{font-size:21px}.item{display:block}.item strong{display:block}.item small{margin-left:8px}}
+</style>
+<header><div><strong>Risk Agent Eval</strong><span class="pill">V4.2</span><a class="right" href="#review">人工复核 ↓</a><a href="summary.json">汇总数据 ↗</a></div></header>
+<main><h1>数据质量与运营分析</h1>
+<nav id="nav"></nav><p id="note" class="muted"></p>
+<div id="metrics" class="grid"></div>
+<div class="split"><section><h2>逐题对照</h2>
+<div class="row"><select id="state" aria-label="变化"><option value="">全部结果</option><option value="gain">新增通过</option><option value="loss">退步</option><option value="retained">保持通过</option><option value="failed_to_review">误答转未答</option><option value="unresolved">未解决</option></select>
+<select id="lang" aria-label="语言"><option value="">中英双语</option><option value="zh">中文</option><option value="en">English</option></select>
+<input id="search" type="search" placeholder="搜索题号、问题、分类" aria-label="搜索"><small id="count"></small></div>
+<div id="list"></div></section><article id="detail"></article></div>
+<div class="split"><section><h2>边界检查与正常查询</h2><div id="guard"></div>
+<p class="muted">这 30 道针对性用例用于检查已知问题。按要求提示信息不足也算通过，结果不能代表线上用户的请求分布。</p>
+<h2>模型实验用量 · 历史存档</h2><div id="models"></div><small>同一 7B 模型各 100 次本地推理，耗时为当时服务调用记录。此页没有重新调用模型。</small></section>
+<article id="review"><h2>双人盲评与仲裁</h2><div id="human"></div>
+<a href="review-A.html">评审 A ↗</a><a href="review-B.html">评审 B ↗</a><span id="third"></span>
+<p class="muted">先独立评完相同的 12 道试评题。导出后在本地导入，只有双方都评过的题才用于计算一致性。</p></article></div>
+<footer class="muted">版本比较采用同一套评分规则。上方总数按批次统计，筛选只改变列表。原始公开题未补全指标语义标注。仅供离线研究。</footer></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),{stats:s,rows}=JSON.parse($('data').textContent)
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const names={guards:'边界复核',followup:'24 题回归',diagnostic:'48 题诊断',public:'公开数值',templates:'双语模板'}
+const tips={guards:'6 道时点限制、16 道缺失维度和 8 道可答对照题。',followup:'原 V4.1 锁定后复测题，V4.2 已用于开发。',diagnostic:'初次发现问法问题的 24 对诊断题。',public:'原始 164 道公开数值题，单独考察旧能力。',templates:'重复模板的 50 对诊断题。'}
+const changes={gain:'新增通过',retained:'保持通过',loss:'退步',unresolved:'未解决',failed_to_review:'误答转未答'}
+const table=(cols,body)=>'<table><tr>'+cols.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table>'
+const labels={as_of:'观察时点限制',missing_dimension:'缺少筛选维度',historical:'正常历史查询',overall:'全体均值查询'}
+$('guard').innerHTML=table(['检查','V4.1','V4.2'],Object.keys(labels).map(k=>[labels[k],...s.guards.filter(r=>r.category===k).map(r=>r.passed+' / '+r.n)]))
+$('models').innerHTML=table(['方案','总 tokens','平均耗时 (ms)'],s.models.map(m=>[m.version==='base'?'原提示':'补充示例',m.tokens,m.mean_ms]))
+const h=s.human,fmt=x=>x==null?'暂无':x.toFixed(3)
+$('human').innerHTML=h?table(['检查','结果'],[['共同已评',h.paired.n],['试评共同已评',h.pilot.n],['一致率',fmt(h.paired.agreement)],['Cohen’s κ',fmt(h.paired.kappa)],['分歧 / 待仲裁',h.disputed+' / '+h.pending],['最终通过 / 未通过',h.confirmed_pass+' / '+h.confirmed_fail],['未决',h.unresolved]])+table(['评审','已评','平均秒数'],h.load.map(x=>[x.reviewer,x.completed,x.mean_seconds??'未记录'])):'<big>待开展</big><p>共 '+s.review_n+' 道定性题，当前报告没有导入真人判定。一致率与 κ 暂不可用。</p>'
+if(h?.pending)$('third').innerHTML='<a href="review-C.html">仲裁 C ↗</a>'
+let batch,visible
+function openBatch(b){
+ batch=b
+ $('nav').innerHTML=Object.entries(names).map(([k,v])=>'<button data-b="'+k+'" aria-pressed="'+(b===k)+'">'+v+'</button>').join('')
+ $('note').textContent=tips[b]
+ $('metrics').innerHTML=s.totals.filter(r=>r.batch===b&&r.version.startsWith('4')).map(r=>'<article><b>V'+r.version+' · 通过</b><big>'+r.passed+' / '+r.n+'</big><div class="track"><div class="bar" style="width:'+100*r.passed/r.n+'%"></div></div><small>作答未通过 '+r.answered_failed+'　可答题未答 '+r.no_answer+'</small></article>').join('')+
+ '<article><b>错误标签拦截 · 固定 V4.1 答案</b><big class="teal">'+s.mutations['4.1'].new_caught+' / '+s.mutations['4.1'].n+'</big><small>旧评分器拦截 '+s.mutations['4.1'].old_caught+' 个。仅修改运算名或指标名，保持数值和引用。</small></article>'
+ $('state').value='';$('lang').value='';$('search').value='';filter()
+}
+function filter(){
+ const term=$('search').value.trim().toLowerCase()
+ visible=rows.filter(r=>r.batch===batch&&(!$('state').value||r.change===$('state').value)&&(!$('lang').value||r.lang===$('lang').value)&&[r.question,r.id,r.category,labels[r.category],r.failures].join(' ').toLowerCase().includes(term))
+ $('list').innerHTML=visible.map(r=>'<button class="item" data-id="'+esc(r.id)+'"><strong>'+esc(r.id)+'</strong><span>'+esc(r.question)+'</span><small class="'+(r.new_pass?'teal':'rust')+'">'+changes[r.change]+'</small></button>').join('')
+ $('count').textContent=visible.length+' 题';$('list').scrollTop=0;select(visible[0]?.id)
+}
+function select(id){
+ document.querySelectorAll('.item').forEach(x=>x.classList.toggle('active',x.dataset.id===id))
+ const r=visible.find(x=>x.id===id)
+ $('detail').innerHTML=!r?'没有匹配题目。':'<h2>'+esc(r.id)+' · '+esc(labels[r.category]||r.category)+'</h2><p>'+esc(r.question)+'</p>'+
+ ['before','after'].map((key,i)=>'<b>V4.'+(i+1)+' · '+(r[i?'new_pass':'old_pass']?'通过':'未通过')+'</b><div class="content">'+esc(r[key])+'</div>').join('')+
+ '<small>'+esc(r.failures||r.reason||'本项通过')+' · 指标语义检查'+(r.semantic==null?'未覆盖':r.semantic?'通过':'未通过')+'</small>'
+}
+$('nav').onclick=e=>{if(e.target.dataset.b)openBatch(e.target.dataset.b)}
+$('list').onclick=e=>{const x=e.target.closest('button');if(x)select(x.dataset.id)}
+for(const id of ['state','lang','search'])$(id).oninput=filter
+openBatch('guards')
+</script></html>

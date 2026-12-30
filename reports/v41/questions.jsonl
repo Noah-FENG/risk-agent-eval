@@ -1,0 +1,48 @@
+{"id": "C01-zh", "question": "请计算评分卡从第14周到第19周的累计观察到的坏样本率，将所有贷款视为一个整体。"}
+{"id": "C01-en", "question": "Please calculate the cumulative observed bad rate for the scorecard from Week 14 to Week 19, treating all loans as one group."}
+{"id": "C02-zh", "question": "请计算LightGBM模型在第44周到第50周的简单未加权平均坏样本率。"}
+{"id": "C02-en", "question": "Please calculate the simple unweighted average bad rate of the LightGBM model for weeks 44 through 50."}
+{"id": "C03-zh", "question": "请提供LightGBM模型在第66周到第72周的坏样本总数。"}
+{"id": "C03-en", "question": "Could you please provide the total count of bad loans for the LightGBM model from week 66 to week 72?"}
+{"id": "C04-zh", "question": "请提供模型在第76周到第82周的评分卡中，每周Gini系数的中位数。"}
+{"id": "C04-en", "question": "Could you please provide the median of the weekly Gini coefficients for the scorecard from week 76 to week 82?"}
+{"id": "C05-zh", "question": "请计算模型在第28周到第34周的评分卡中，按每周样本量加权的平均预测违约概率。"}
+{"id": "C05-en", "question": "Please calculate the mean predicted PD weighted by weekly sample size for the scorecard from week 28 to week 34."}
+{"id": "C06-zh", "question": "在第58周到第61周之间，LightGBM 哪个周的分数 PSI 最高？"}
+{"id": "C06-en", "question": "Which week between weeks 58 and 61 has the highest score PSI for LightGBM?"}
+{"id": "C07-zh", "question": "在LightGBM模型的第34到第40周中，固定阈值下审批率最低的周是哪一周？"}
+{"id": "C07-en", "question": "Which week between weeks 34 and 40 of the LightGBM model has the lowest approval rate at the fixed cutoff?"}
+{"id": "C08-zh", "question": "请提供模型在第55周到第60周的评分卡中，未违约贷款的总数。"}
+{"id": "C08-en", "question": "Please provide the total number of non-defaulted loans from the scorecard for weeks 55 through 60."}
+{"id": "C09-zh", "question": "在第20到第26周中，LightGBM 至少有110个坏样本的周里，Gini值最高的是哪一周？"}
+{"id": "C09-en", "question": "Which week between weeks 20 and 26 has the highest Gini value for LightGBM, among weeks with at least 110 bad loans?"}
+{"id": "C10-zh", "question": "在第64到第70周中，评分卡坏样本数少于90的周里，分数PSI最低的周是哪一周？"}
+{"id": "C10-en", "question": "Which week between weeks 64 and 70 had the lowest score PSI for the scorecard among weeks with fewer than 90 bad loans?"}
+{"id": "C11-zh", "question": "在第24周到第30周的评分卡中，Gini值第二低的那周的审批率是多少？"}
+{"id": "C11-en", "question": "What was the approval rate in the week with the second lowest Gini value in the scorecard from weeks 24 through 30?"}
+{"id": "C12-zh", "question": "请提供使用LightGBM模型，在第32到第39周内，实际坏样本率第三高的那一周的平均违约概率（PD）。"}
+{"id": "C12-en", "question": "Could you please provide the average probability of default (PD) for the week with the third highest actual bad rate using the LightGBM model during weeks 32 through 39?"}
+{"id": "C13-zh", "question": "在第4周到第10周的评分卡中，批准率最高的那周的Gini值是多少？"}
+{"id": "C13-en", "question": "In the scorecard from Week 4 to Week 10, what was the Gini value for the week with the highest approval rate?"}
+{"id": "C14-zh", "question": "在第79周到第86周中，LightGBM 分数 PSI 最高那周的样本量是多少？"}
+{"id": "C14-en", "question": "What was the sample size in the week with the highest score PSI for LightGBM between weeks 79 and 86?"}
+{"id": "C15-zh", "question": "在模型为评分卡，周期为第48周至第54周的情况下，请求结果为：具有最低平均PD的周的坏样本率。"}
+{"id": "C15-en", "question": "For the scorecard, during weeks 48 through 54, please provide the bad rate for the week with the lowest average PD."}
+{"id": "C16-zh", "question": "请提供LightGBM在第72周到第78周内，坏样本数量严格超过200个的各周的总样本量。"}
+{"id": "C16-en", "question": "Please provide the total sample size for LightGBM for weeks 72 through 78 that have strictly more than 200 bad loans."}
+{"id": "C17-zh", "question": "请计算评分卡第81周至第89周排除样本量最大的那一周后的合并坏样本率。"}
+{"id": "C17-en", "question": "For the model named scorecard, and the period from week 81 to week 89, please calculate and return the pooled bad rate after excluding the week with the highest sample size."}
+{"id": "C18-zh", "question": "在第12周到第18周之间，LightGBM模型中每周平均PD最高值与最低值之间的绝对差距是多少个百分点？"}
+{"id": "C18-en", "question": "What is the absolute gap, in percentage points, between the highest and lowest weekly average PD for LightGBM from week 12 to week 18?"}
+{"id": "C19-zh", "question": "在第35周到第41周中，评分卡实际坏样本率超过平均PD的周数有多少？"}
+{"id": "C19-en", "question": "How many weeks between weeks 35 and 41 had the actual bad rate exceed the mean PD for the scorecard?"}
+{"id": "C20-zh", "question": "在第49周到第55周之间，LightGBM 的 A/E 比率最接近1的周是哪一周？"}
+{"id": "C20-en", "question": "Which week between weeks 49 and 55 had the LightGBM A/E ratio closest to 1?"}
+{"id": "C21-zh", "question": "在评分卡第68周到第74周期间，第72周的坏样本占总坏样本的比例是多少？用小数表示。"}
+{"id": "C21-en", "question": "For the scorecard, what is the proportion of bad loans from week 72 out of all bad loans during weeks 68 through 74? (Express as a decimal)"}
+{"id": "C22-zh", "question": "在第75周到第81周之间，使用相邻两周的数据，找出LightGBM审批率增长最大的那一周，返回较晚的那周。"}
+{"id": "C22-en", "question": "For LightGBM between weeks 75 and 81, identify the week with the largest increase in approval rate using only adjacent pairs, and return the later week."}
+{"id": "C23-zh", "question": "请计算模型在第22周到第29周的评分卡中，排除最高和最低Gini值的每周Gini值的平均值。"}
+{"id": "C23-en", "question": "Please calculate the equal-weight mean of weekly Gini values for the scorecard from Week 22 to Week 29, excluding the highest and lowest Gini weeks."}
+{"id": "C24-zh", "question": "请计算LightGBM在第62到第69周的按样本量加权平均坏样本率与未加权平均坏样本率之间的差异，以百分点表示，加权平均坏样本率减去未加权平均坏样本率。"}
+{"id": "C24-en", "question": "Please calculate the difference in percentage points for LightGBM in weeks 62 through 69, taking the pooled bad rate minus the unweighted mean of weekly bad rates."}

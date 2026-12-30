@@ -12,6 +12,9 @@ jobs:
           python-version: "3.13"
       - run: python -B -m unittest discover -s tests
       - run: python -m riskagent check
+      - run: python -m riskagent.v4 check
+      - run: python -m v41 check
+      - run: python -m v42 check
       - run: python scripts/verify_reports.py
       - run: python scripts/compare_runs.py
       - run: python scripts/generalization.py

@@ -1,0 +1,11 @@
+{
+  "snapshot": "54544d2c2a478fd2916d2ed71587ef0e04a315c84e51cc5c22f4d0e1208cd116",
+  "primary": "strict with full window evidence",
+  "secondary": "numeric value and unit",
+  "human": null,
+  "hashes": {
+    "questions.jsonl": "e0264905611f6c98c90d6c0ac3a94f0326f79d3e3046a177a519d2bf8bf469ed",
+    "labels.jsonl": "c3cc4af55cca93e6715feffebef92ab4a9a4bb45f54ccc659cea1d484e7d8dac",
+    "drafts.jsonl": "49fd325dc222e2be3092a31d415070e654e41084cba443be43457ebc47b2f257"
+  }
+}

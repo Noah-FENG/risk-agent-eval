@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risk Agent Eval · 评测工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#162e41;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main,header>div{width:min(1200px,94%);margin:auto}header{background:#112c40;color:white}
+header>div,.row,nav,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header>div{height:62px;letter-spacing:.5px}
+.logo{font-weight:700;font-size:17px}.right{margin-left:auto}a{color:inherit}header small{color:#92dcce;border:1px solid #508d8d;border-radius:5px;padding:1px 8px}
+h1{font-size:28px;letter-spacing:1px;margin:24px 0 12px}h2{font-size:17px;margin:10px 0;line-height:1.7}p{margin:7px 0}
+button,select,input{font:inherit;color:inherit;border:1px solid #d7dfe2;padding:7px 13px;background:white;border-radius:7px;cursor:pointer}
+button:hover,select:hover{border-color:#0b8076}button[aria-pressed=true]{background:#153b51;color:white;border-color:#153b51}
+nav{margin:0 0 12px}nav button{padding:8px 18px;font-weight:600}small,.muted{color:#52697a;font-size:13px}.mono,big{font-family:Consolas,monospace}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.box,.panel{background:white;border:1px solid #dbe2e5;border-radius:11px}
+.box{padding:13px 20px}.box big{font-weight:700;font-size:29px;display:block;line-height:1.45} .track{height:6px;background:#ecf0f1;border-radius:10px;overflow:hidden;margin:6px 0}.bar{height:100%;background:#7693aa}.teal{background:#087e73}.green{color:#00766c}.orange{color:#af4c1b}
+.panel{padding:16px}.tabs{margin-bottom:15px} input{flex:1;cursor:text;min-width:170px}#filter{max-width:100%}
+.split{display:grid;grid-template-columns:31% minmax(0,1fr);gap:20px}
+#list{height:495px;overflow-y:auto;border-top:1px solid #dbe2e5}
+.item{text-align:left;width:100%;padding:11px;border:0;border-bottom:1px solid #e3e9eb;border-radius:0;display:block}
+.item.active{background:#e8f6f3;box-shadow:inset 3px 0 #087e73}
+.item span:last-child{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;background:#e8edf1;color:#496176;border-radius:5px}
+.pass{background:#dff3ed;color:#006b5d}.fail{background:#fff0e4;color:#983f15}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ref{background:#f3f6f8;padding:12px 14px;border-radius:7px;margin:12px 0}.card{border:1px solid #dce4e7;border-radius:8px;padding:13px;overflow-wrap:anywhere}
+details{border-top:1px solid #e4eaed;margin-top:10px;padding-top:9px}summary{cursor:pointer;color:#18645e}
+pre{white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto;background:#f5f7f9;padding:10px;font-size:12px}
+footer{padding:16px 0 28px}#detail{min-width:0;overflow-wrap:anywhere}
+@media(max-width:780px){.split,.grid{grid-template-columns:1fr}#list{height:190px}.stats{gap:5px}.box{padding:10px}.box big{font-size:21px}nav button{padding:6px 9px}header .right{font-size:12px}.panel{padding:10px}.tabs input{width:100%}.box small{font-size:11px}h1{font-size:23px}}
+</style>
+<header><div><span class="logo">Risk Agent Eval</span><small>V4.0</small><a href="../semantic/review.html" class="right">进入定性盲评 ↗</a></div></header>
+<main>
+<h1>信贷问答评测工作台</h1>
+<nav id="nav" aria-label="题组"></nav>
+<p id="note" class="muted"></p>
+<div class="stats" id="stats"></div>
+<section class="panel">
+<div class="tabs">
+<select id="compare" aria-label="对照方案"></select>
+<select id="filter" aria-label="结果筛选"></select>
+<select id="lang" aria-label="语言"><option value="">中英双语</option><option value="zh">中文</option><option value="en">English</option></select>
+<input id="search" type="search" placeholder="搜索题号、问题、失败原因" aria-label="搜索"><small id="counter" aria-live="polite"></small>
+</div>
+<div class="split"><div id="list"></div><article id="detail" aria-live="polite"></article></div>
+</section>
+<footer class="muted">本页离线运行。上方指标按整组统计，筛选只影响题目列表。所有数据均来自历史研究，不能用于个人授信。 · <a href="summary.json">下载汇总数据</a></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id), rows=JSON.parse($('data').textContent)
+const groups={multi:'多步分析',core:'基础回归',paired:'双语诊断',review:'定性复核'}
+const notes={multi:'两批多步题已用于开发。本页衡量对公开错例的修复效果，不能据此推断新问题的准确率。',
+core:'原始 96 道与补充 24 道数值题。两版使用相同的数值、单位、证据及展示检查。',
+paired:'10 种意图 × 5 个时间窗 × 2 种语言。两轮 Qwen2.5-Coder 7B 使用同一执行器。示例根据首轮错例补充，结果仅作诊断。',
+review:'本组只核对结构。待复核不计作通过。若要独立盲评，请在查看题目之前使用右上角入口。'}
+const labels={old:'V3.6 规则',new:'V4.0 规则',base:'7B 原提示',guided:'7B 补充示例'}
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const show=x=>esc(JSON.stringify(x,null,2)), badge=(s,c='')=>'<span class="tag '+c+'">'+esc(s)+'</span>'
+const cn={unit:'单位',value:'数值',refs:'证据引用',grounded:'引用来源',tools:'工具',display:'文字与数值',status:'应答状态',answer:'回答为空'}
+let group='multi',part=[],a,b,selected,visible=[]
+const isReview=()=>group==='review'
+const state=r=>r.passed===true?'通过':r.passed===null?'待复核':isReview()?'结构失败':r.status==='answer'?'作答未通过':'未作答'
+const tag=r=>badge(state(r),r.passed?'pass':r.passed===false?'fail':'')
+function section(g){
+ group=g;part=rows.filter(r=>r.group===group)
+ $('nav').innerHTML=Object.entries(groups).map(([k,v])=>'<button aria-pressed="'+(k===g)+'" data-group="'+k+'">'+v+' · '+rows.filter(r=>r.group===k).length+'</button>').join('')
+ $('note').textContent=notes[g]
+ const options=g==='paired'?['base guided','old new','guided new']:['old new']
+ $('compare').replaceChildren(...options.map(o=>new Option(o.split(' ').map(x=>labels[x]).join(' → '),o)))
+ $('filter').replaceChildren(...(isReview()?['全部','结构失败','待复核']:['全部','新增通过','退步','未通过','作答未通过','未作答','通过']).map(s=>new Option(s,s)))
+ $('lang').value='';$('search').value='';compare()
+}
+function compare(){
+ ;[a,b]=$('compare').value.split(' ')
+ const n=part.length, count=f=>part.filter(f).length
+ function card(k){
+  const hits=count(r=>isReview()?r[k].passed===null:r[k].passed)
+  const both=group==='paired'?count((r,i)=>i%2===0&&r[k].passed&&part[i+1][k].passed):0
+  const desc=isReview()?'结构失败 '+(n-hits)+' 题':group==='paired'?'中英文均通过 '+both+' / 50 对':'通过率 '+(100*hits/n).toFixed(1)+'%'
+  return '<div class="box"><b>'+labels[k]+' · '+(isReview()?'待复核':'通过')+'</b><big class="'+(k===b?'green':'')+'">'+hits+' / '+n+'</big><div class="track"><div class="bar '+(k===b?'teal':'')+'" style="width:'+100*hits/n+'%"></div></div><small>'+desc+'</small></div>'
+ }
+ const wrong=count(r=>state(r[b])==='作答未通过'), no=count(r=>state(r[b])==='未作答')
+ $('stats').innerHTML=card(a)+card(b)+'<div class="box">'+(isReview()?'<b>语义判定</b><big>待人工</big><small>独立盲评后再计算一致性</small>':'<b>作答未通过 · 右侧方案</b><big class="orange">'+wrong+' 题</big><small>另有 '+no+' 题未作答 · 退步 '+count(r=>r[a].passed&&!r[b].passed)+' 题</small>')+'</div>'
+ filter()
+}
+function filter(){
+ let f=$('filter').value,s=$('search').value.toLowerCase().trim(),lang=$('lang').value
+ visible=part.filter(r=>(!lang||r.lang===lang)&&[r.id,r.question,r[b].reason,...r[b].failed.map(x=>cn[x])].join(' ').toLowerCase().includes(s)&&
+ (f==='全部'||f===state(r[b])||f==='新增通过'&&!r[a].passed&&r[b].passed||f==='退步'&&r[a].passed&&!r[b].passed||f==='未通过'&&!r[b].passed))
+ $('counter').textContent=visible.length+' 题'
+ $('list').innerHTML=visible.map(r=>'<button class="item" data-id="'+esc(r.id)+'"><div class="row"><b class="mono">'+esc(r.id)+'</b>'+tag(r[b])+(!r[a].passed&&r[b].passed?'<small class="green">新增通过</small>':'')+'</div><span>'+esc(r.question)+'</span></button>').join('')
+ $('list').scrollTop=0;select(visible[0]?.id)
+}
+function card(k,r){
+ const detail=(title,text)=>'<details><summary>'+title+'</summary><pre>'+text+'</pre></details>'
+ return '<div class="card"><div class="row"><b>'+labels[k]+'</b>'+tag(r)+'</div><p>'+esc(r.answer.split(' ('+r.refs[0])[0])+'</p>'+
+ '<small>处理路径 · '+esc(r.route)+'</small>'+
+ (r.failed.length?'<p class="orange">未通过项 · '+r.failed.map(x=>cn[x]||esc(x)).join('、')+'</p>':'')+
+ (r.reason?'<p>'+esc(r.reason)+'</p>':'')+(r.proposal?detail('模型原始输出',esc(r.proposal)):'')+
+ (r.plan?detail('执行计划',show(r.plan)):'')+detail('工具调用 · '+r.trace.length,r.trace.map(t=>esc(t[0]+' '+JSON.stringify(t[1]))).join('\n')||'无调用')+
+ detail('完整回答与引用',esc(r.answer)+'\n'+show(r.refs))+'</div>'
+}
+function select(id){
+ selected=visible.find(r=>r.id===id)
+ document.querySelectorAll('.item').forEach(e=>e.classList.toggle('active',e.dataset.id===id))
+ if(!selected){$('detail').textContent='没有匹配的题目。请调整筛选条件。';return}
+ const r=selected,e=r.expected
+ $('detail').innerHTML='<div class="row">'+badge(r.id)+badge(r.lang==='zh'?'中文':'English')+badge(r.source||'paired')+'</div><h2>'+esc(r.question)+'</h2><div class="ref"><b>参考 · '+esc(e.value===null?e.status:e.value+' '+e.unit)+'</b><br>'+esc(e.rubric)+'<details><summary>评分要求</summary><pre>'+show(e)+'</pre></details></div><div class="grid">'+card(a,r[a])+card(b,r[b])+'</div>'
+}
+$('nav').onclick=e=>{if(e.target.dataset.group)section(e.target.dataset.group)}
+$('list').onclick=e=>{let btn=e.target.closest('button');if(btn)select(btn.dataset.id)}
+$('compare').onchange=compare
+for(const k of ['lang','search','filter'])$(k).oninput=filter
+section(group)
+</script></html>
